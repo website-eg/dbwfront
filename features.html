@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أكاديمية بر الوالدين</title>
+
+  <link rel="shortcut icon" href="img/logo2.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <link rel="dns-prefetch" href="https://www.gstatic.com" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --primary: #10b981;
+      --dark: #020617;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      background-color: var(--dark);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* 1. الماوس المضيء */
+    @media (hover: hover) {
+      #cursor-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle,
+            rgba(16, 185, 129, 0.08),
+            transparent 60%);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: screen;
+        transition: transform 0.1s linear;
+      }
+
+      #cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 10000;
+        mix-blend-mode: difference;
+        transition: transform 0.15s ease-out;
+      }
+    }
+
+    @media (hover: none) {
+      body {
+        cursor: auto;
+      }
+
+      #cursor-glow,
+      #cursor-dot {
+        display: none;
+      }
+    }
+
+    /* 2. شاشة التحميل */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      z-index: 100000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .loader-ring {
+      width: 70px;
+      height: 70px;
+      border: 3px solid rgba(16, 185, 129, 0.1);
+      border-top: 3px solid #10b981;
+      border-radius: 50%;
+      animation: spin 1s cubic-bezier(0.55, 0.055, 0.675, 0.19) infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* 3. الخلفية الحية */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      animation: floatBlob 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      top: -10%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: #059669;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      bottom: -10%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: #2563eb;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      top: 40%;
+      left: 30%;
+      width: 300px;
+      height: 300px;
+      background: #7c3aed;
+      animation-delay: -10s;
+      opacity: 0.15;
+    }
+
+    @keyframes floatBlob {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(50px, -30px) scale(1.1);
+      }
+    }
+
+    /* Glassmorphism */
+    .glass-nav {
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg,
+          rgba(30, 41, 59, 0.3),
+          rgba(15, 23, 42, 0.5));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .glass {
+      background: rgba(30, 41, 59, 0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open .modal-content {
+      transform: scale(1);
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lists & Typography */
+    .check-list li {
+      position: relative;
+      padding-right: 32px;
+      margin-bottom: 14px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      transition: color 0.3s;
+    }
+
+    .check-list li:hover {
+      color: white;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      color: #10b981;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.15);
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 12px;
+      top: 2px;
+    }
+
+    .danger-list li::before {
+      content: "✕";
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    /* Tabs Logic */
+    .guide-content {
+      display: none !important;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .guide-content.active {
+      display: grid !important;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tab-btn {
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn.active {
+      background: #10b981;
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+    }
+
+    .tab-btn.inactive {
+      color: #94a3b8;
+    }
+
+    .tab-btn.inactive:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 10px;
+      border: 2px solid #020617;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-emerald-500 selection:text-white">
+  <div id="modal-dar" class="modal-overlay">
+    <div
+      class="modal-content glass-card p-8 rounded-3xl w-full max-w-lg relative m-4 border border-emerald-500/30 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <button onclick="closeModal('modal-dar')" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl">
+        ✕
+      </button>
+      <h3 class="text-2xl font-bold text-emerald-400 mb-6 text-center">
+        استمارة التحاق بتحفيظ القرآن 🕌
+      </h3>
+      <form onsubmit="submitRegistration(event, 'dar')" class="space-y-4">
+        <!-- 🔥 AI Auto-Fill Section -->
+        <div
+          class="bg-gradient-to-r from-emerald-900/40 to-slate-900 border border-emerald-500/30 rounded-2xl p-4 mb-4 text-center relative overflow-hidden group">
+          <div class="absolute inset-0 bg-emerald-500/5 group-hover:bg-emerald-500/10 transition-colors"></div>
+          <p class="text-[10px] text-emerald-300 mb-2 font-bold relative z-10">✨ جديد: تعبئة البيانات تلقائياً بالذكاء
+            الاصطناعي</p>
+          <input type="file" id="ai-scan-dar" class="hidden" accept="image/*"
+            onchange="handleAIFileSelect(event, 'dar')" />
+          <button type="button" onclick="document.getElementById('ai-scan-dar').click()"
+            class="relative z-10 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-emerald-900/20 transition-all active:scale-95 flex items-center justify-center gap-2 mx-auto">
+            <span>📸</span> <span>رفع صورة الشهادة/البطاقة</span>
+          </button>
+          <div id="ai-loader-dar" class="hidden mt-2 text-[10px] text-emerald-400 animate-pulse">
+            جاري تحليل البيانات... ⏳
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">اسم الطالب رباعي</label>
+          <input type="text" name="name" required placeholder="الاسم كما في الشهادة"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">الرقم القومي (14 رقم)</label>
+          <input type="text" name="nationalId" required maxlength="14" minlength="14" pattern="\d*"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 14)" placeholder="موجود أعلى شهادة الميلاد"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none font-mono tracking-widest" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">نوع الطالب</label>
+          <select name="type"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none">
+            <option value="resident">🏠 مقيم (Resident)</option>
+            <option value="expat">✈️ مغترب (Expatriate)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">تاريخ الميلاد</label>
+          <input type="date" name="birthDate" required
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 focus:border-emerald-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">العمل / الوظيفة (إن وجد)</label>
+          <input type="text" name="job" placeholder="مثال: طالب / مهندس / ..."
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">رقم واتساب ولي الأمر</label>
+          <input type="tel" name="phone" required placeholder="01xxxxxxxxx"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">العنوان بالتفصيل</label>
+          <input type="text" name="address" required placeholder="القرية / الشارع"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none" />
+        </div>
+
+        <div
+          class="bg-slate-900/50 p-3 rounded-xl border border-dashed border-slate-600 hover:border-emerald-500 transition-colors">
+          <label class="block text-sm text-slate-400 mb-2">📸 صورة شهادة الميلاد (مطلوب)</label>
+          <input type="file" name="birthCert" required accept="image/*"
+            class="w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-emerald-500 file:text-white hover:file:bg-emerald-600 cursor-pointer" />
+        </div>
+
+        <button type="submit"
+          class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-all shadow-lg flex justify-center items-center gap-2">
+          <span>إرسال الطلب</span>
+          <span>🚀</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-qaida" class="modal-overlay">
+    <div
+      class="modal-content glass-card p-8 rounded-3xl w-full max-w-lg relative m-4 border border-yellow-500/30 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <button onclick="closeModal('modal-qaida')" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl">
+        ✕
+      </button>
+      <h3 class="text-2xl font-bold text-yellow-400 mb-6 text-center">
+        استمارة التحاق القاعدة النورانية 📖
+      </h3>
+      <form onsubmit="submitRegistration(event, 'qaida')" class="space-y-4">
+        <!-- 🔥 AI Auto-Fill Section -->
+        <div
+          class="bg-gradient-to-r from-yellow-900/40 to-slate-900 border border-yellow-500/30 rounded-2xl p-4 mb-4 text-center relative overflow-hidden group">
+          <div class="absolute inset-0 bg-yellow-500/5 group-hover:bg-yellow-500/10 transition-colors"></div>
+          <p class="text-[10px] text-yellow-300 mb-2 font-bold relative z-10">✨ جديد: تعبئة البيانات تلقائياً بالذكاء
+            الاصطناعي</p>
+          <input type="file" id="ai-scan-qaida" class="hidden" accept="image/*"
+            onchange="handleAIFileSelect(event, 'qaida')" />
+          <button type="button" onclick="document.getElementById('ai-scan-qaida').click()"
+            class="relative z-10 bg-yellow-600 hover:bg-yellow-500 text-slate-900 px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-yellow-900/20 transition-all active:scale-95 flex items-center justify-center gap-2 mx-auto">
+            <span>📸</span> <span>رفع صورة الشهادة/البطاقة</span>
+          </button>
+          <div id="ai-loader-qaida" class="hidden mt-2 text-[10px] text-yellow-400 animate-pulse">
+            جاري تحليل البيانات... ⏳
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">اسم الطفل رباعي</label>
+          <input type="text" name="name" required placeholder="الاسم كما في الشهادة"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">نوع الطالب</label>
+          <select name="type"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 outline-none">
+            <option value="resident">🏠 مقيم (Resident)</option>
+            <option value="expat">✈️ مغترب (Expatriate)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">تاريخ الميلاد</label>
+          <input type="date" name="birthDate" required
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 focus:border-yellow-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">وظيفة ولي الأمر (إن وجد)</label>
+          <input type="text" name="job" placeholder="الوظيفة"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">رقم واتساب ولي الأمر</label>
+          <input type="tel" name="phone" required placeholder="01xxxxxxxxx"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-400 mb-1 block">العنوان بالتفصيل</label>
+          <input type="text" name="address" required placeholder="القرية / الشارع"
+            class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-yellow-500 outline-none" />
+        </div>
+
+        <div
+          class="bg-slate-900/50 p-3 rounded-xl border border-dashed border-slate-600 hover:border-yellow-500 transition-colors">
+          <label class="block text-sm text-slate-400 mb-2">📸 صورة شهادة الميلاد (مطلوب)</label>
+          <input type="file" name="birthCert" required accept="image/*"
+            class="w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-yellow-500 file:text-slate-900 hover:file:bg-yellow-400 cursor-pointer" />
+        </div>
+
+        <button type="submit"
+          class="w-full bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-bold py-3 rounded-xl transition-all shadow-lg flex justify-center items-center gap-2">
+          <span>إرسال الطلب</span>
+          <span>🚀</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="preloader">
+    <div class="loader-ring"></div>
+    <div class="mt-6 flex flex-col items-center gap-1">
+      <h2 class="text-white font-black tracking-[0.3em] text-xl uppercase animate-pulse">
+        أكاديمية بر الوالدين
+      </h2>
+      <p class="text-slate-500 text-[10px] font-mono tracking-widest">
+        darbw.live
+      </p>
+    </div>
+  </div>
+
+  <div id="cursor-glow"></div>
+  <div id="cursor-dot"></div>
+
+  <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div
+      class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03]">
+    </div>
+  </div>
+
+  <header class="fixed w-full z-50 glass-nav transition-all duration-500 transform translate-y-0 top-0" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.reload()">
+        <div
+          class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-lg shadow-[0_0_20px_rgba(16,185,129,0.2)] border border-emerald-500/20 group-hover:rotate-[360deg] transition-transform duration-700 ease-out">
+          <img src="img/logo2.png" alt="" class="p-1" />
+        </div>
+        <div>
+          <h1
+            class="font-black text-sm sm:text-lg text-white tracking-wide group-hover:text-emerald-400 transition-colors">
+            أكاديمية بر الوالدين
+          </h1>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">
+            darbw.live
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <a id="dynamic-header-btn" href="#register-section"
+          class="relative overflow-hidden bg-amber-500 text-slate-900 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all hover:scale-105 hover:shadow-[0_0_25px_rgba(251,191,36,0.4)] flex items-center gap-2 group border border-transparent">
+          <span class="relative z-10 btn-text">تسجيل جديد</span>
+          <span class="text-sm relative z-10 group-hover:translate-x-[-3px] transition-transform btn-icon">✨</span>
+
+          <div
+            class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300">
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 w-full overflow-x-hidden pt-32 sm:pt-44">
+    <section class="min-h-[85vh] flex flex-col justify-center items-center text-center px-4 mb-24 reveal active">
+      <div
+        class="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-slate-800/30 border border-slate-700/50 mb-10 backdrop-blur-xl animate-bounce-slight cursor-default hover:border-emerald-500/30 transition-colors">
+        <span class="text-[10px] sm:text-xs font-bold text-emerald-400 tracking-wider uppercase">✨ التكنولوجيا في خدمة
+          أهل القرآن</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-7xl md:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tight">
+        منظومة أكاديمية بر الوالدين<br />
+        <span id="typewriter"
+          class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-200 to-cyan-400 border-l-4 border-emerald-500 pl-3 animate-pulse"></span>
+      </h1>
+
+      <p class="text-slate-400 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed font-light mb-14">
+        دمجنا <b class="text-white font-bold">الصرامة الإدارية</b> مع
+        <b class="text-white font-bold"> التكنولوجيا</b>. نظام يدير الحضور،
+        يحاسب على الغياب آلياً، ويقيم السرد بالثانية.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+        <button onclick="document.getElementById('features-section').scrollIntoView({behavior: 'smooth'})"
+          class="group px-9 py-4 bg-emerald-600 text-white rounded-2xl font-bold shadow-[0_0_40px_rgba(16,185,129,0.3)] hover:shadow-[0_0_60px_rgba(16,185,129,0.5)] hover:bg-emerald-500 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+          <span>اكتشف الإمكانيات</span>
+          <span class="group-hover:translate-x-[-5px] transition-transform">⚡</span>
+        </button>
+        <button id="hero-register-btn"
+          onclick="document.getElementById('register-section').scrollIntoView({behavior: 'smooth'})"
+          class="px-9 py-4 bg-white text-slate-900 rounded-2xl font-bold hover:bg-slate-200 transition-all transform hover:-translate-y-1 shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+          طلب التحاق 📝
+        </button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 mb-40" id="features-section">
+      <div class="text-center mb-20 reveal active">
+        <h2 class="text-3xl md:text-5xl font-bold text-white">
+          إمكانيات المنظومة 🛠️
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 glass-card rounded-[2.5rem] p-10 md:p-14 relative overflow-hidden group reveal active"
+          data-tilt="" data-tilt-max="3" data-tilt-speed="1000" data-tilt-perspective="1000" style="
+              will-change: transform;
+              transform: perspective(1000px) rotateX(0deg) rotateY(0deg)
+                scale3d(1, 1, 1);
+            ">
+          <div
+            class="absolute right-0 top-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] -mr-20 -mt-20 group-hover:bg-emerald-500/20 transition-all duration-700">
+          </div>
+
+          <div class="relative z-10">
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-3xl shadow-inner">
+                🤖
+              </div>
+              <h3 class="text-2xl font-bold text-white">النظام الآلي</h3>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-8 text-sm md:text-base border-r-2 border-emerald-500/30 pr-4">
+              النظام يعمل ذاتياً في الخلفية باستخدام
+              <b>Serverless Functions</b>. الخوارزمية تقوم يومياً بفحص سجلات
+              الحضور لجميع الطلاب. أي طالب يتجاوز
+              <b class="text-white border-b border-red-500/50">12 حصة متتالية</b>
+              دون تسجيل حضور "فعلي"، يتم:
+            </p>
+
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-400 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="text-red-400">⚡</span> فصله من الحلقة الحالية
+                فوراً.
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-red-400">⚡</span> تغيير حالته إلى
+                "احتياطي".
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-red-400">⚡</span> إزالة اسمه من كشف المعلم.
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-400">⚡</span> إرسال تقرير للإدارة
+                بالعملية.
+              </li>
+            </ul>
+          </div>
+          <div class="js-tilt-glare" style="
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                pointer-events: none;
+                border-radius: inherit;
+              ">
+            <div class="js-tilt-glare-inner" style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  pointer-events: none;
+                  background-image: linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgb(255, 255, 255) 100%
+                  );
+                  transform: rotate(180deg) translate(-50%, -50%);
+                  transform-origin: 0% 0%;
+                  opacity: 0;
+                  width: 1072px;
+                  height: 1072px;
+                "></div>
+          </div>
+        </div>
+
+        <div class="lg:row-span-2 glass-card rounded-[2.5rem] p-8 md:p-10 relative overflow-hidden group reveal active"
+          data-tilt="" data-tilt-max="3" data-tilt-speed="1000" style="
+              will-change: transform;
+              transform: perspective(1000px) rotateX(0deg) rotateY(0deg)
+                scale3d(1, 1, 1);
+            ">
+          <div
+            class="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-purple-900/20 to-transparent pointer-events-none">
+          </div>
+
+          <div class="relative z-10 h-full flex flex-col">
+            <div
+              class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-3xl mb-6 shadow-inner">
+              🎙️
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-4">
+              تقييم السرد الرقمي
+            </h3>
+            <p class="text-slate-400 text-sm mb-8 flex-1 leading-relaxed">
+              لم يعد التقييم انطباعياً. المعلم يسجل 3 معايير رقمية أثناء
+              التسميع، والنظام يحسب المتوسطات:
+            </p>
+
+            <div class="space-y-4 mb-8">
+              <div
+                class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 flex justify-between items-center backdrop-blur-md group-hover:border-purple-500/30 transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="text-slate-500">⏱️</span>
+                  <span class="text-sm text-slate-300">الزمن المستغرق</span>
+                </div>
+                <span class="text-xs font-bold text-blue-400 font-mono bg-blue-500/10 px-2 py-1 rounded">Time (m)</span>
+              </div>
+              <div
+                class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 flex justify-between items-center backdrop-blur-md group-hover:border-purple-500/30 transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="text-slate-500">❌</span>
+                  <span class="text-sm text-slate-300">عدد الأخطاء</span>
+                </div>
+                <span class="text-xs font-bold text-red-400 font-mono bg-red-500/10 px-2 py-1 rounded">Count</span>
+              </div>
+              <div
+                class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 flex justify-between items-center backdrop-blur-md group-hover:border-purple-500/30 transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="text-slate-500">⚠️</span>
+                  <span class="text-sm text-slate-300">عدد الترددات</span>
+                </div>
+                <span
+                  class="text-xs font-bold text-yellow-400 font-mono bg-yellow-500/10 px-2 py-1 rounded">Count</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-purple-500/10 rounded-xl border border-purple-500/20 text-center">
+              <p class="text-[10px] text-purple-300 mb-1">ميزة حصرية</p>
+              <p class="text-xs font-bold text-white">
+                لوحة متصدرين خاصة لأبطال السرد 🏆
+              </p>
+            </div>
+          </div>
+          <div class="js-tilt-glare" style="
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                pointer-events: none;
+                border-radius: inherit;
+              ">
+            <div class="js-tilt-glare-inner" style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  pointer-events: none;
+                  background-image: linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgb(255, 255, 255) 100%
+                  );
+                  transform: rotate(180deg) translate(-50%, -50%);
+                  transform-origin: 0% 0%;
+                  opacity: 0;
+                  width: 1154px;
+                  height: 1154px;
+                "></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-[2.5rem] p-8 reveal active" data-tilt="" data-tilt-max="5" data-tilt-speed="400"
+          style="
+              will-change: transform;
+              transform: perspective(1000px) rotateX(0deg) rotateY(0deg)
+                scale3d(1, 1, 1);
+            ">
+          <div
+            class="w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-2xl mb-4 text-yellow-400">
+            🎁
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">
+            المكافآت (Gamification)
+          </h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            النجوم هي العملة. الطالب يجمعها بالحفظ المتقن (3/3)، ويستبدلها
+            بجوائز حقيقية من المتجر الإلكتروني المدمج.
+          </p>
+          <div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-yellow-500 w-3/4 animate-pulse"></div>
+          </div>
+          <div class="js-tilt-glare" style="
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                pointer-events: none;
+                border-radius: inherit;
+              ">
+            <div class="js-tilt-glare-inner" style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  pointer-events: none;
+                  background-image: linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgb(255, 255, 255) 100%
+                  );
+                  transform: rotate(180deg) translate(-50%, -50%);
+                  transform-origin: 0% 0%;
+                  opacity: 0;
+                  width: 716px;
+                  height: 716px;
+                "></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-[2.5rem] p-8 reveal active" data-tilt="" data-tilt-max="5" data-tilt-speed="400"
+          style="
+              will-change: transform;
+              transform: perspective(1000px) rotateX(0deg) rotateY(0deg)
+                scale3d(1, 1, 1);
+            ">
+          <div
+            class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-2xl mb-4 text-blue-400">
+            📊
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">
+            البيانات (Data Export)
+          </h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            تصدير بيانات شاملة لأي فترة زمنية بصيغة Excel. تقارير الغياب،
+            الدرجات، السرد، والجوائز بضغطة زر.
+          </p>
+          <div class="flex gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+          </div>
+          <div class="js-tilt-glare" style="
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                pointer-events: none;
+                border-radius: inherit;
+              ">
+            <div class="js-tilt-glare-inner" style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  pointer-events: none;
+                  background-image: linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgb(255, 255, 255) 100%
+                  );
+                  transform: rotate(180deg) translate(-50%, -50%);
+                  transform-origin: 0% 0%;
+                  opacity: 0;
+                  width: 716px;
+                  height: 716px;
+                "></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-[2.5rem] p-8 reveal active" data-tilt="" data-tilt-max="5" data-tilt-speed="400"
+          style="
+              will-change: transform;
+              transform: perspective(1000px) rotateX(0deg) rotateY(0deg)
+                scale3d(1, 1, 1);
+            ">
+          <div
+            class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-2xl mb-4 text-blue-400">
+            🤖
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">المساعد الذكي</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            مساعد ذكي مدمج داخل المنصة للإجابة على استفسارات بسرعة ودقة.
+          </p>
+          <div class="flex gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+          </div>
+          <div class="js-tilt-glare" style="
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                pointer-events: none;
+                border-radius: inherit;
+              ">
+            <div class="js-tilt-glare-inner" style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  pointer-events: none;
+                  background-image: linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgb(255, 255, 255) 100%
+                  );
+                  transform: rotate(180deg) translate(-50%, -50%);
+                  transform-origin: 0% 0%;
+                  opacity: 0;
+                  width: 716px;
+                  height: 716px;
+                "></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto mb-40 px-4 reveal" id="guides-section">
+      <div class="glass rounded-[3rem] p-6 md:p-14 border border-slate-700/50 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-bl-[100px] pointer-events-none"></div>
+
+        <div class="text-center mb-12">
+          <h3 class="text-3xl font-bold text-white mb-8">
+            الدليل التنظيمي واللوائح
+          </h3>
+
+          <div class="inline-flex bg-slate-950/60 p-2 rounded-3xl border border-slate-800 backdrop-blur-md">
+            <button onclick="switchTab('teacher')" id="btn-teacher"
+              class="tab-btn inactive px-8 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 hidden">
+              👨‍🏫 المعلم
+            </button>
+            <button onclick="switchTab('student')" id="btn-student"
+              class="tab-btn active px-8 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+              👦 الطالب
+            </button>
+            <button onclick="switchTab('parent')" id="btn-parent"
+              class="tab-btn inactive px-8 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+              👨‍👦 الولي
+            </button>
+          </div>
+        </div>
+
+        <div id="guide-teacher" class="guide-content grid lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <h4 class="text-xl font-bold text-emerald-400 mb-4 border-b border-emerald-500/20 pb-2">
+              المبادئ والأخلاقيات (خطوط حمراء 🛑)
+            </h4>
+            <ul class="danger-list check-list">
+              <li>
+                <b class="text-white">منع العنف تماماً:</b> يُمنع منعاً باتاً
+                الضرب أو الإهانة أو التلفظ على الطلاب. في حال المخالفة، يُرفع
+                الأمر للإدارة.
+              </li>
+              <li>
+                <b class="text-white">السرية:</b> الالتزام بالسرية التامة في
+                شؤون الطلاب، ويمنع نشر أي محتوى داخلي دون إذن.
+              </li>
+              <li>
+                <b class="text-white">القدوة:</b> التحلي بالسمت القرآني،
+                والجمع بين الحزم والرحمة.
+              </li>
+            </ul>
+
+            <h4 class="text-xl font-bold text-emerald-400 mb-4 mt-8 border-b border-emerald-500/20 pb-2">
+              الانضباط الإداري
+            </h4>
+            <ul class="check-list">
+              <li>
+                <b>المواعيد:</b> الالتزام التام بالحضور، وإشعار الإدارة مسبقاً
+                في حال العذر.
+              </li>
+              <li>
+                <b>الزي:</b> ارتداء زي محتشم لائق (يمنع اللباس الرياضي).
+              </li>
+              <li>
+                <b>الجوال:</b> يمنع استخدامه أثناء الحلقات إلا للضرورة القصوى.
+              </li>
+              <li>
+                <b>الرصد:</b> تسجيل الدرجات وتصحيح الاختبارات في نفس اليوم
+                وتصديرها للمنصة.
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-950/50 border border-slate-800 rounded-3xl p-6">
+            <h4 class="text-lg font-bold text-white mb-4">
+              العقوبات والجزاءات
+            </h4>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              أي مخالفة متكررة للوائح أعلاه تعرض المعلم للمساءلة الإدارية التي
+              قد تصل إلى
+              <span class="text-red-400 font-bold">الإيقاف الفوري</span> أو
+              إنهاء التعاون.
+            </p>
+            <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
+              <p class="text-xs text-emerald-300">
+                💡 تذكر: مراعاة وضع الدرجات بدقة ومراقبة الله قبل أي شيء.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="guide-student" class="guide-content active grid lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <h4 class="text-xl font-bold text-[rgb(16,181,127)] mb-4 border-b border-blue-500/20 pb-2">
+              (شروط الاستمرار في الأكاديمية)
+            </h4>
+            <ul class="check-list">
+              <li><b>متابعة منصة الأكاديمية:</b> الدخول الدوري للمنصة</li>
+              <li><b>الحضور:</b> الحلقات (السبت/الاثنين/الأربعاء).</li>
+              <li><b>المواعيد:</b> فترة العصر صيفًا وشتاءً.</li>
+              <li>
+                <b>التأخير:</b> بعد 5 دقائق من بدء الحلقة يؤثر علي التقييم
+              </li>
+              <li>
+                <b>الغياب:</b> متاح الاستئذان مرتين شهرياً فقط وبعد ذلك يسجل
+                غياب تلقائياً.
+              </li>
+              <li>
+                <b>الفصل الآلي:</b> 12 حصة انقطاع = تحويل للاحتياطي فوراً.
+              </li>
+              <li>
+                <b>التعليم:</b> الالتزام بالحفظ والمراجعة والتلاوة والواجبات،
+              </li>
+              <li>
+                <b>الأدوات:</b> المحافظة علي المستلزمات وعدم المحافظة = عقوبة
+              </li>
+              <li>
+                <b class="text-white">مظاهر السلوك:</b>
+                <ul class="mt-3 pr-6 space-y-2 text-slate-400 text-xs list-disc marker:text-blue-500">
+                  <li>
+                    الالتزام بالزي الشرعي (ثوب للذكور، عباءة فضفاضة للإناث).
+                  </li>
+                  <li>قص الأظافر ولاعتناء بالنظافة.</li>
+                  <li>يمنع الهاتف المحمول.</li>
+                  <li>يمنع التسميع وقت الصلاة.</li>
+                  <li>يمنع التكلم أثناء الحلقة.</li>
+                  <li>يمنع اصطحاب الأطفال.</li>
+                </ul>
+              </li>
+              <li>
+                <b class="text-white">مظاهر الأخلاق:</b>
+                <ul class="mt-3 pr-6 space-y-2 text-slate-400 text-xs list-disc marker:text-blue-500">
+                  <li>التزام الوقار والأدب داخل الأكاديمية.</li>
+                  <li>تمثيل خُلُق طالب القرآن في القول والسلوك.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-8">
+            <div class="bg-slate-950/50 border border-slate-800 rounded-3xl p-6 relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+              <h4 class="text-lg font-bold text-blue-400 mb-3">
+                حلقات "القاعدة النورانية"
+              </h4>
+              <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside marker:text-blue-500">
+                <li>
+                  ملئ نموذج التسجيل الإلكتروني الخاص بالقاعدة النورانية.
+                </li>
+                <li>يقبل الطالب من 3 سنوات ونصف فما فوق.</li>
+                <li>يوجد رسوم شهرية تدفع مقدمًا.</li>
+                <li>
+                  يلزم حضور ولي الأمر لتفعيل الاشتراك على التطبيق المعتمد.
+                </li>
+                <li>التعهد بالانضباط والالتزام بتوجيهات الأكاديمية.</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-950/50 border border-slate-800 rounded-3xl p-6 relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
+              <h4 class="text-lg font-bold text-red-300 mb-3">
+                نظام "الاحتياط في الأكاديمية"
+              </h4>
+              <p class="text-xs text-slate-400 mb-2">
+                مرحلة تدريب وتأهيل، القبول للأكثر جدية.
+              </p>
+              <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside marker:text-red-500">
+                <li>ملئ نموذج التسجيل الإلكتروني الخاص بدار التحفيظ.</li>
+                <li>
+                  يُشترط للالتحاق كطالب أساسي اجتياز اختبارات القبول بنسبة لا
+                  تقل عن ٩٠٪.
+                </li>
+                <li>التعهد بالانضباط والالتزام بتوجيهات الأكاديمية.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="guide-parent" class="guide-content grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h4 class="text-xl font-bold text-purple-400 mb-6 border-b border-purple-500/20 pb-2">
+              مسؤوليات ولي الأمر
+            </h4>
+            <ul class="check-list">
+              <li>
+                <b>المتابعة الرقمية:</b> الدخول للمنصة لمتابعة التقارير
+                اليومية والغياب.
+              </li>
+              <li>
+                <b>التواصل:</b> التواجد في "الجروبات الرسمية" شرط أساسي
+                للمتابعة.
+              </li>
+              <li>
+                <b>المنزل:</b> مراجعة ما تم حفظه يومياً في المنزل مع الطالب.
+              </li>
+              <li>
+                <b>الانضباط:</b> التأكيد على الطالب بالالتزام بالزي الشرعي
+                وعدم الغياب.
+              </li>
+            </ul>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+            <div class="space-y-4">
+              <div class="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-center gap-4">
+                <span class="text-xl">🔔</span>
+                <div>
+                  <h5 class="text-red-300 font-bold text-sm">تنبيه هام</h5>
+                  <p class="text-slate-400 text-xs mt-1">
+                    النظام يطبق اللوائح آلياً. نرجو الحرص على عدم تجاوز أيام
+                    الغياب.
+                  </p>
+                </div>
+              </div>
+              <div class="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl">
+                <h5 class="text-blue-300 font-bold text-sm mb-1">
+                  تطبيق القاعدة النورانية
+                </h5>
+                <p class="text-xs text-slate-400">
+                  يجب الحضور شخصياً لتفعيل التطبيق المعتمد للطلاب المسجلين في
+                  هذا المسار.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto mb-40 px-4 reveal" id="register-section">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
+          التسجيل الإلكتروني 📝
+        </h2>
+        <p class="text-slate-400 max-w-xl mx-auto">
+          اختر المسار التعليمي المناسب، وقم برفع المستندات المطلوبة وسيتم
+          مراجعة طلبك من قبل الإدارة.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div
+          class="glass-card p-8 rounded-[2rem] border border-emerald-500/20 hover:border-emerald-500/50 transition-all group text-center">
+          <div
+            class="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center text-4xl mb-6 mx-auto group-hover:scale-110 transition-transform">
+            🕌
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">
+            قسم تحفيظ القرآن وتجويده
+          </h3>
+          <p class="text-slate-400 text-sm mb-8">
+            للحفظ الممنهج والتجويد (بنين وبنات). يتطلب الانضباط والإتزام
+            بالمواعيد.
+          </p>
+          <button onclick="openModal('modal-dar')"
+            class="w-full py-4 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-500 transition shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+            تسجيل طالب جديد
+          </button>
+        </div>
+
+        <div
+          class="glass-card p-8 rounded-[2rem] border border-yellow-500/20 hover:border-yellow-500/50 transition-all group text-center">
+          <div
+            class="w-20 h-20 bg-yellow-500/10 rounded-full flex items-center justify-center text-4xl mb-6 mx-auto group-hover:scale-110 transition-transform">
+            📖
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">
+            قسم القاعدة النورانية
+          </h3>
+          <p class="text-slate-400 text-sm mb-8">
+            للأطفال والكبار بمرحلة التأسيس لتعلم القراءة الصحيحة ومخارج
+            الحروف.
+          </p>
+          <button onclick="openModal('modal-qaida')"
+            class="w-full py-4 rounded-xl bg-yellow-500 text-slate-900 font-bold hover:bg-yellow-400 transition shadow-[0_0_20px_rgba(234,179,8,0.2)]">
+            تسجيل طالب جديد
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-3xl mx-auto mb-40 px-4 reveal">
+      <h3 class="text-center text-2xl font-bold text-white mb-8">
+        ❓ أسئلة شائعة
+      </h3>
+
+      <div class="space-y-4">
+        <div class="glass rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)"
+            class="w-full p-5 flex justify-between items-center text-right hover:bg-white/5 transition">
+            <span class="font-bold text-slate-200">كيف يتم الفصل التلقائي؟</span>
+            <span class="text-slate-500 faq-icon text-xl">▼</span>
+          </button>
+          <div class="faq-content bg-slate-950/30 hidden">
+            <div class="p-5 text-sm text-slate-400 border-t border-slate-800 leading-relaxed">
+              يتم ذلك <b class="text-red-400">آلياً</b>. إذا مر 60 يوماً ولم
+              يسجل الطالب أي حضور (حالة "حاضر")، يقوم النظام بفصله من الحلقة
+              ونقله لقائمة الانتظار (الاحتياطي).
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)"
+            class="w-full p-5 flex justify-between items-center text-right hover:bg-white/5 transition">
+            <span class="font-bold text-slate-200">متى يمكنني حجز موعد "سرد"؟</span>
+            <span class="text-slate-500 faq-icon text-xl">▼</span>
+          </button>
+          <div class="faq-content bg-slate-950/30 hidden">
+            <div class="p-5 text-sm text-slate-400 border-t border-slate-800 leading-relaxed">
+              يفتح باب الحجز تلقائياً للأيام المتاحة فقط (غالباً يوم السبت).
+              يجب الدخول للوحة الطالب وحجز الساعة المناسبة قبل اكتمال العدد.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)"
+            class="w-full p-5 flex justify-between items-center text-right hover:bg-white/5 transition">
+            <span class="font-bold text-yellow-400">⭐ كيف أجمع النجوم وما فائدتها؟</span>
+            <span class="text-slate-500 faq-icon text-xl">▼</span>
+          </button>
+          <div class="faq-content bg-slate-950/30 hidden">
+            <div class="p-5 text-sm text-slate-400 border-t border-slate-800 leading-relaxed">
+              يحصل الطالب على النجوم عند: الحضور المبكر، الحفظ المتقن (بدون
+              أخطاء)، والدرجات النهائية في الاختبارات. يمكن استبدال هذه النجوم
+              <b class="text-white">بجوائز قيمة</b> من متجر المنصة.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)"
+            class="w-full p-5 flex justify-between items-center text-right hover:bg-white/5 transition">
+            <span class="font-bold text-slate-200">نسيت كلمة المرور، ماذا أفعل؟</span>
+            <span class="text-slate-500 faq-icon text-xl">▼</span>
+          </button>
+          <div class="faq-content bg-slate-950/30 hidden">
+            <div class="p-5 text-sm text-slate-400 border-t border-slate-800 leading-relaxed">
+              لا تقلق، توجه إلى المشرف الإداري في الدار، يمكنه إعادة تعيين
+              كلمة مرور جديدة لك في ثوانٍ من خلال لوحة الإدارة.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)"
+            class="w-full p-5 flex justify-between items-center text-right hover:bg-white/5 transition">
+            <span class="font-bold text-slate-200">هل يمكن لولي الأمر متابعة أكثر من ابن؟</span>
+            <span class="text-slate-500 faq-icon text-xl">▼</span>
+          </button>
+          <div class="faq-content bg-slate-950/30 hidden">
+            <div class="p-5 text-sm text-slate-400 border-t border-slate-800 leading-relaxed">
+              نعم، حساب ولي الأمر الموحد يظهر فيه جميع الأبناء المسجلين في
+              الدار، ويمكن التنقل بينهم لمتابعة تقارير الحفظ والغياب لكل ابن
+              على حدة.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)"
+            class="w-full p-5 flex justify-between items-center text-right hover:bg-white/5 transition">
+            <span class="font-bold text-slate-200">ما الفرق بين الطالب "الأساسي" و"الاحتياطي"؟</span>
+            <span class="text-slate-500 faq-icon text-xl">▼</span>
+          </button>
+          <div class="faq-content bg-slate-950/30 hidden">
+            <div class="p-5 text-sm text-slate-400 border-t border-slate-800 leading-relaxed">
+              الطالب <b class="text-emerald-400">الأساسي</b> يتمتع بكافة
+              الامتيازات (مصحف الدار، سجل متابعة، المتجر، الجوائز). أما
+              <b class="text-slate-300">الاحتياطي</b> فهو في فترة اختبار
+              للجدية، ولا يحق له استلام كود دخول المنصة حتى تتم ترقيته من قبل
+              الإدارة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto mb-20 px-4 reveal" id="reviews-display-section">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
+          أكاديمية بر الوالدين 💚
+        </h2>
+        <p class="text-slate-400 max-w-xl mx-auto">
+          برٌّ يُقوَّم • علمٌ يُنظَّم • أثرٌ يُحترَم <br />
+          نؤمن أن أعظم تقييمٍ لأي عملٍ قرآنيّ هو ما يخرجه الله على ألسنة أهله.
+          وهنا نترك المجال لكلمةٍ صادقة، وتجربةٍ تُحكى.
+        </p>
+      </div>
+
+      <div id="public-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-10">
+          <div class="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-slate-500 text-xs mt-2">جاري تحميل الآراء...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-40 px-4 reveal" id="feedback-section">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
+          شاركنا رأيك وتجربتك 💬
+        </h2>
+        <p class="text-slate-400 max-w-xl mx-auto">
+          رأيكم يهمنا لتطوير المنظومة وتقديم أفضل خدمة لطلاب القرآن الكريم.
+        </p>
+      </div>
+
+      <div class="glass-card p-8 md:p-12 rounded-[2.5rem] border border-emerald-500/20 relative overflow-hidden group"
+        data-tilt data-tilt-max="2" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.05">
+        <div
+          class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-[80px] -mr-16 -mt-16 pointer-events-none">
+        </div>
+
+        <div class="space-y-6 relative z-10">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="text-xs text-slate-400 mb-2 block font-bold">الاسم</label>
+              <input type="text" id="feedback-name" placeholder="اكتب اسمك هنا"
+                class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none transition-colors" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 mb-2 block font-bold">الصفتك</label>
+              <div class="relative">
+                <select id="feedback-role"
+                  class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none appearance-none cursor-pointer transition-colors">
+                  <option value="student">🎓 طالب</option>
+                  <option value="parent">👨‍👩‍👧‍👦 ولي أمر</option>
+                  <option value="visitor">👤 زائر</option>
+                </select>
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 text-xs">
+                  ▼
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400 mb-2 block font-bold">رأيك يهمنا</label>
+            <textarea id="feedback-msg" rows="4" placeholder="اكتب تجربتك أو اقتراحك هنا..."
+              class="w-full bg-slate-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-emerald-500 outline-none resize-none transition-colors"></textarea>
+          </div>
+
+          <button onclick="submitFeedback()"
+            class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all transform hover:-translate-y-1 flex justify-center items-center gap-2">
+            <span>إرسال الرأي</span>
+            <span>🚀</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="ai-chat-container" class="fixed bottom-6 right-6 z-[9999]">
+      <button onclick="toggleAIChat()"
+        class="w-14 h-14 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl transition-all active:scale-90 border-2 border-white/20">
+        🤖
+      </button>
+
+      <div id="ai-chat-window"
+        class="hidden absolute bottom-16 right-0 w-80 md:w-96 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+        <div class="bg-slate-800 p-4 border-b border-slate-700 flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+
+            <span class="text-xs font-bold text-white">مساعد أكاديمية بر الوالدين</span>
+          </div>
+
+          <button onclick="toggleAIChat()" class="text-slate-400 hover:text-white text-lg">
+            ×
+          </button>
+        </div>
+
+        <div id="ai-messages-list"
+          class="h-80 overflow-y-auto p-4 space-y-4 bg-slate-950/50 custom-scrollbar flex flex-col">
+          <div class="bg-slate-800 text-slate-200 p-3 rounded-2xl rounded-tr-none text-[11px] self-start max-w-[80%]">
+            مرحباً بك! أنا مساعدك الذكي المبرمج بقوانين الأكاديمية. كيف يمكنني
+            مساعدتك اليوم؟
+          </div>
+        </div>
+
+        <form id="ai-form" class="p-3 bg-slate-900 border-t border-slate-800 flex gap-2">
+          <input type="text" id="ai-user-input" placeholder="اسألني عن القوانين..."
+            class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500"
+            required />
+
+          <button type="submit" id="ai-send-btn"
+            class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all hover:bg-emerald-500 disabled:opacity-50">
+            إرسال
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="py-12 border-t border-slate-800/50 bg-[#020617] text-center relative z-10">
+      <h2 class="text-3xl font-black text-white mb-8 tracking-tight">
+        ابدأ رحلة الإتقان
+      </h2>
+      <button onclick="window.location.href= target"
+        class="group relative px-12 py-5 bg-white text-slate-900 rounded-full font-black text-lg overflow-hidden transition-transform hover:scale-105 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+        <span class="relative z-10 group-hover:text-emerald-700 transition-colors">الدخول للنظام 🚀</span>
+      </button>
+      <p class="text-slate-600 text-[10px] mt-12 tracking-widest uppercase">
+        © 2025 darbw - تم التطوير بواسطة فريق الأكاديمية التقني
+      </p>
+    </footer>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <script src="js/core/firebase-init.js"></script>
+  <script src="js/services/ai-service.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/ui-system.js"></script>
+  <script src="js/core/utils.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+  <script>
+    // ✅ تعريف المتغير عالمياً (Global Variable) ليراه زر الفوتر
+    var target = "login.html";
+
+    // ============================================
+    // 1. مؤثرات الواجهة (UI Effects)
+    // ============================================
+
+    // --- Mouse Glow ---
+    const cursorGlow = document.getElementById("cursor-glow");
+    const cursorDot = document.getElementById("cursor-dot");
+    let mouseX = 0,
+      mouseY = 0,
+      glowX = 0,
+      glowY = 0,
+      dotX = 0,
+      dotY = 0;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      glowX += (mouseX - glowX) * 0.1;
+      glowY += (mouseY - glowY) * 0.1;
+      dotX += (mouseX - dotX) * 0.4;
+      dotY += (mouseY - dotY) * 0.4;
+      if (cursorGlow)
+        cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
+      if (cursorDot)
+        cursorDot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // --- Preloader & Typing ---
+    const textToType =
+      "دار لتحفيظ القرآن وعلومه منظومة تعليمية وتربوية متكاملة";
+    const typeElement = document.getElementById("typewriter");
+    let typeIndex = 0;
+
+    function typeWriter() {
+      if (typeElement && typeIndex < textToType.length) {
+        typeElement.innerHTML += textToType.charAt(typeIndex);
+        typeIndex++;
+        setTimeout(typeWriter, 120);
+      }
+    }
+
+    window.onload = () => {
+      setTimeout(() => {
+        const preloader = document.getElementById("preloader");
+        if (preloader) {
+          preloader.style.opacity = "0";
+          setTimeout(() => (preloader.style.display = "none"), 800);
+        }
+      }, 1000);
+
+      // Number Counters
+      const counters = document.querySelectorAll(".counter");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const counter = entry.target;
+              const target = +counter.getAttribute("data-target");
+              let c = 0;
+              const increment = target / 50;
+              const timer = setInterval(() => {
+                c += increment;
+                if (c >= target) {
+                  counter.innerText = target + "+";
+                  clearInterval(timer);
+                } else {
+                  counter.innerText = Math.ceil(c);
+                }
+              }, 20);
+              observer.unobserve(counter);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      counters.forEach((c) => observer.observe(c));
+
+      setTimeout(typeWriter, 1500);
+    };
+
+    // --- Scroll Reveal & Navbar ---
+    window.addEventListener("scroll", () => {
+      const reveals = document.querySelectorAll(".reveal");
+      const windowHeight = window.innerHeight;
+      reveals.forEach((reveal) => {
+        const elementTop = reveal.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 120) reveal.classList.add("active");
+      });
+
+      const navbar = document.getElementById("navbar");
+      if (navbar) {
+        if (window.scrollY > 20) {
+          navbar.classList.add("shadow-2xl");
+          navbar.style.background = "rgba(2, 6, 23, 0.9)";
+          navbar.style.paddingTop = "10px";
+          navbar.style.paddingBottom = "10px";
+        } else {
+          navbar.classList.remove("shadow-2xl");
+          navbar.style.background = "rgba(2, 6, 23, 0.8)";
+          navbar.style.paddingTop = "16px";
+          navbar.style.paddingBottom = "16px";
+        }
+      }
+    });
+
+    // --- Tabs Logic ---
+    function switchTab(role) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.remove("active");
+        btn.classList.add("inactive");
+      });
+      document.querySelectorAll(".guide-content").forEach((content) => {
+        content.classList.remove("active");
+        content.style.display = "none";
+      });
+      const btn = document.getElementById(`btn-${role}`);
+      const content = document.getElementById(`guide-${role}`);
+      if (btn) {
+        btn.classList.add("active");
+        btn.classList.remove("inactive");
+      }
+      if (content) {
+        content.classList.add("active");
+        content.style.display = "grid";
+      }
+    }
+
+    // --- FAQ Logic ---
+    function toggleFaq(btn) {
+      const container = btn.nextElementSibling;
+      const icon = btn.querySelector(".faq-icon");
+      if (container.classList.contains("hidden")) {
+        container.classList.remove("hidden");
+        icon.style.transform = "rotate(180deg)";
+      } else {
+        container.classList.add("hidden");
+        icon.style.transform = "rotate(0deg)";
+      }
+    }
+
+    // ============================================
+    // 2. منطق الزر الديناميكي (Dynamic Auth Button)
+    // ============================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Tab Default
+      switchTab("student");
+
+      // Auth Logic
+      if (typeof auth === "undefined") return;
+
+      const mainBtn = document.getElementById("dynamic-header-btn"); // الزر الوحيد في الهيدر
+      const teacherTabBtn = document.getElementById("btn-teacher");
+      const regSection = document.getElementById("register-section");
+
+      if (!mainBtn) return; // حماية من الأخطاء
+
+      const btnText = mainBtn.querySelector(".btn-text");
+      const btnIcon = mainBtn.querySelector(".btn-icon");
+
+      auth.onAuthStateChanged(async (user) => {
+        if (user) {
+          console.log("✅ المستخدم مسجل");
+
+          // 1. جلب بيانات الدور والاسم وربطها بالذكاء الاصطناعي
+          let role = "student";
+          let fullName = "مستخدم الأكاديمية";
+
+          try {
+            const profile = await AuthService.getCurrentUserProfile();
+            if (profile) {
+              role = profile.role || "student";
+              fullName = profile.fullName || "مستخدم الأكاديمية";
+            }
+          } catch (e) {
+            console.log("Using default role/name");
+          }
+
+          // 🔥 تخزين البيانات في المتغيرات العالمية ليستخدمها GroqService
+          window.currentUserRole = role;
+          window.currentUserName = fullName;
+
+          // 2. تحديد الصفحة المستهدفة
+          target = "student.html"; // تحديث المتغير العالمي
+          if (role === "admin") target = "admin.html";
+          else if (role === "teacher") target = "teacher.html";
+          else if (role === "parent") target = "parent.html";
+
+          // 3. تحديث واجهة الزر الرئيسي (لوحة التحكم)
+          if (mainBtn) {
+            mainBtn.href = target;
+            if (btnText) btnText.textContent = "لوحة التحكم";
+            if (btnIcon) btnIcon.textContent = "⚙️";
+
+            mainBtn.className =
+              "relative overflow-hidden bg-white text-slate-900 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all hover:scale-105 hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] flex items-center gap-2 group border border-transparent";
+          }
+
+          // 4. إدارة تبويبات المعلم وقسم التسجيل
+          if (role === "teacher" || role === "admin") {
+            if (teacherTabBtn) teacherTabBtn.style.display = "inline-flex";
+            if (regSection) regSection.style.display = "block";
+            switchTab("teacher");
+          } else {
+            if (teacherTabBtn) teacherTabBtn.style.display = "none";
+            if (regSection) regSection.style.display = "none";
+          }
+        } else {
+          console.log("👤 المستخدم زائر");
+
+          // إعادة ضبط بيانات الذكاء الاصطناعي للزائر
+          window.currentUserRole = "visitor";
+          window.currentUserName = "زائر";
+
+          // 1. تحديث الزر إلى (تسجيل جديد)
+          if (mainBtn) {
+            mainBtn.href = "#register-section";
+            if (btnText) btnText.textContent = "تسجيل جديد";
+            if (btnIcon) btnIcon.textContent = "✨";
+
+            mainBtn.className =
+              "relative overflow-hidden bg-amber-500 text-slate-900 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all hover:scale-105 hover:shadow-[0_0_25px_rgba(251,191,36,0.4)] flex items-center gap-2 group border border-transparent";
+          }
+
+          // 2. إعدادات رؤية الأقسام للزائر
+          if (regSection) regSection.style.display = "block";
+          if (teacherTabBtn) teacherTabBtn.style.display = "none";
+        }
+      });
+    });
+
+    // ============================================
+    // 3. وظائف النظام (Registration, Reviews, etc)
+    // ============================================
+
+    // Init Tilt
+    if (typeof VanillaTilt !== "undefined") {
+      VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+        max: 5,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.1,
+      });
+    }
+
+    const CLOUDINARY_URL =
+      "https://api.cloudinary.com/v1_1/dhjtkag3x/image/upload";
+    const CLOUDINARY_UPLOAD_PRESET = "darbw_preset";
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      try {
+        const response = await fetch(CLOUDINARY_URL, {
+          method: "POST",
+          body: formData,
+        });
+        if (!response.ok) throw new Error("Upload Failed");
+        const data = await response.json();
+        return data.secure_url;
+      } catch (error) {
+        console.error("Cloudinary Error:", error);
+        throw error;
+      }
+    }
+
+    // 🔥 AI Helper Functions (معطل مؤقتاً)
+    async function handleAIFileSelect(event, formType) {
+      // ميزة الذكاء الاصطناعي معطلة مؤقتاً
+      ui.toast("⚠️ ميزة التعبئة الذكية قيد التطوير وستتوفر قريباً!", "warning");
+      event.target.value = ""; // Clear the file input
+    }
+
+    // دالة مساعدة لضغط الصور
+    function compressImage(file, maxWidth, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = (error) => reject(error);
+        };
+        reader.onerror = (error) => reject(error);
+      });
+    }
+
+
+    async function submitRegistration(e, type) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      const fileInput = form.querySelector('input[type="file"][name="birthCert"]'); // Specific file input
+
+      if (fileInput.files.length === 0)
+        return ui.toast("يرجى رفع صورة شهادة الميلاد", "error");
+
+      btn.disabled = true;
+      btn.innerHTML = "<span>جاري الرفع...</span><span>⏳</span>";
+
+      try {
+        const file = fileInput.files[0];
+        const imageUrl = await uploadToCloudinary(file);
+        const formData = new FormData(form);
+        const data = {
+          type: type, // 'dar' or 'qaida'
+          studentType: formData.get("type") || "resident", // New Field: resident/expat
+          studentName: formData.get("name"),
+          phone: formData.get("phone"),
+          birthCertURL: imageUrl,
+          status: "pending",
+          birthDate: formData.get("birthDate"),
+          job: formData.get("job") || "لا يوجد",
+          address: formData.get("address") || "غير محدد", // New Field
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+        };
+
+        if (type === "dar") {
+          data.nationalId = formData.get("nationalId");
+        }
+
+        await db.collection("registration_requests").add(data);
+
+        ui.toast("تم إرسال طلبك بنجاح! سيتم مراجعته قريباً", "success");
+
+        closeModal(type === "dar" ? "modal-dar" : "modal-qaida");
+        form.reset();
+      } catch (error) {
+        console.error("Error:", error);
+        ui.toast("حدث خطأ أثناء الإرسال.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    async function submitFeedback() {
+      const name = document.getElementById("feedback-name").value.trim();
+      const role = document.getElementById("feedback-role").value;
+      const msg = document.getElementById("feedback-msg").value.trim();
+
+      if (!name || !msg)
+        return ui.toast("يرجى كتابة الاسم والتعليق", "warning");
+
+      const btn = document.querySelector(
+        "button[onclick='submitFeedback()']"
+      );
+      let originalText = "";
+      if (btn) {
+        originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = "⏳...";
+      }
+
+      try {
+        await db.collection("feedbacks").add({
+          name: name,
+          role: role,
+          message: msg,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          status: "published",
+          source: "features_page",
+        });
+
+        ui.toast("شكراً لك! تم استلام رأيك بنجاح 🎉", "success");
+
+        document.getElementById("feedback-name").value = "";
+        document.getElementById("feedback-msg").value = "";
+      } catch (error) {
+        console.error(error);
+        ui.toast("حدث خطأ أثناء الإرسال", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      }
+    }
+
+    async function loadPublicReviews() {
+      const container = document.getElementById("public-reviews-grid");
+      if (!container) return;
+
+      container.innerHTML = `<div class="col-span-full text-center py-20"><div class="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin mx-auto mb-4"></div><p class="text-slate-500">جاري التحميل...</p></div>`;
+
+      try {
+        const snapshot = await db
+          .collection("feedbacks")
+          .where("status", "==", "published")
+          .orderBy("createdAt", "desc")
+          .limit(6)
+          .get();
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+          container.innerHTML = `<div class="col-span-full text-center py-16 bg-slate-900/30 rounded-3xl border border-dashed border-slate-800"><h3 class="text-white font-bold mb-2">سجِّل رأيك المميّز، ودَع أثرَ تجربتك يُروى.</h3><button onclick="document.getElementById('feedback-section').scrollIntoView({behavior: 'smooth'})" class="text-emerald-400 font-bold">كن الأول!</button></div>`;
+          return;
+        }
+
+        snapshot.forEach((doc) => {
+          const data = doc.data();
+          let roleClass = "text-slate-400",
+            roleIcon = "👤",
+            borderClass = "hover:border-slate-500/30";
+
+          if (data.role === "student") {
+            roleClass = "text-emerald-400";
+            roleIcon = "🎓";
+            borderClass = "hover:border-emerald-500/30";
+          } else if (data.role === "parent") {
+            roleClass = "text-purple-400";
+            roleIcon = "👨‍👩‍👧‍👦";
+            borderClass = "hover:border-purple-500/30";
+          }
+
+          // 🔥 تعقيم النصوص للحماية من XSS
+          const safeName = Utils.escapeHTML(data.name);
+          const safeMsg = Utils.escapeHTML(data.message);
+
+          const card = document.createElement("div");
+          card.className = `glass-card p-6 rounded-3xl border border-slate-800 relative transition-all duration-300 hover:-translate-y-1 ${borderClass}`;
+          card.setAttribute("data-tilt", "");
+          card.innerHTML = `
+                      <div class="absolute top-4 left-4 text-5xl text-slate-800/50 font-serif">"</div>
+                      <div class="flex items-center gap-4 mb-4 relative z-10">
+                          <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center font-bold text-white">${safeName.charAt(
+            0
+          )}</div>
+                          <div>
+                              <h4 class="font-bold text-white text-sm">${safeName}</h4>
+                              <span class="text-[10px] font-mono ${roleClass} flex items-center gap-1">${roleIcon} ${data.role
+            }</span>
+                          </div>
+                      </div>
+                      <p class="text-slate-300 text-sm leading-relaxed relative z-10 min-h-[60px]">${safeMsg}</p>
+                  `;
+          container.appendChild(card);
+        });
+        if (typeof VanillaTilt !== "undefined")
+          VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `<div class="text-red-400 text-center col-span-full">⚠️ خطأ في تحميل الآراء (تأكد من الفهرس)</div>`;
+      }
+    }
+
+    // دالة الفتح والإغلاق
+    function toggleAIChat() {
+      const win = document.getElementById("ai-chat-window");
+      win.classList.toggle("hidden");
+    }
+
+    // هذا هو الكود المختصر والوحيد الذي تحتاجه في نهاية الملف
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. تشغيل محرك الذكاء الاصطناعي المركزي
+      Utils.initAIChat();
+
+      // 2. تشغيل وظيفتك الخاصة بالصفحة (مثل تحميل الآراء)
+      if (typeof loadPublicReviews === "function") {
+        loadPublicReviews();
+      }
+    });
+  </script>
+</body>
+
+</html>

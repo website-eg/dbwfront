@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>حلقة المعلم - أكاديمية بر الوالدين</title>
+    <link rel="shortcut icon" href="img/logo2.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/design-system.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://meet.jit.si/external_api.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#10b981",
+                        "primary-dark": "#059669",
+                        "primary-light": "#34d399",
+                        accent: "#fbbf24",
+                    },
+                    fontFamily: { sans: ["Cairo", "sans-serif"] },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --bg-dark: #020617;
+            --glass-bg: rgba(15, 23, 42, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: "Cairo", system-ui, sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 0% 0%,
+                    rgba(16, 185, 129, 0.1) 0%,
+                    transparent 40%),
+                radial-gradient(circle at 100% 100%,
+                    rgba(59, 130, 246, 0.1) 0%,
+                    transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Logic */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Standardized Buttons */
+        .btn-main {
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-main:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 8px 15px -5px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        /* Draggable System */
+        #ai-chat-container {
+            position: fixed;
+            z-index: 9999;
+            touch-action: none;
+            cursor: move;
+        }
+
+        .bot-pulse {
+            position: absolute;
+            inset: -4px;
+            border-radius: 2rem;
+            background: var(--primary);
+            opacity: 0.2;
+            z-index: -1;
+            animation: ping 2s infinite;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        input,
+        select,
+        textarea {
+            background: rgba(2, 6, 23, 0.6) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            color: white !important;
+            border-radius: 10px !important;
+            font-size: 0.75rem !important;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary) !important;
+            outline: none;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Premium Glass Design */
+        .glass-gradient {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .animate-blob {
+            animation: blob 10s infinite;
+        }
+
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-down {
+            animation: fadeInDown 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Scrollbar Hide */
+        .invisible-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .invisible-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30">
+    <div id="initial-loader"
+        class="fixed inset-0 z-[10000] bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="relative">
+            <div class="w-16 h-16 border-4 border-emerald-500/20 rounded-full"></div>
+            <div
+                class="absolute top-0 left-0 w-16 h-16 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin">
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 glass border-b border-white/5 bg-slate-950/80">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="flex h-16 items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="h-10 w-10 rounded-xl bg-slate-800 p-1.5 shadow-2xl">
+                        <img src="img/logo2.png" alt="Logo" class="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                        <h1 class="text-md font-black text-white leading-none">
+                            حلقة المعلم
+                        </h1>
+                        <p class="text-[9px] text-emerald-500 font-bold uppercase tracking-widest mt-1">
+                            أكاديمية بر الوالدين
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="openQRScanner()"
+                        class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-800/40 border border-white/5 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all active:scale-90"
+                        title="QR Scanner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path
+                                d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                        </svg>
+                    </button>
+                    <button onclick="openPasswordModal()"
+                        class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-800/40 border border-white/5 text-amber-400 hover:bg-amber-600 hover:text-white transition-all active:scale-90"
+                        title="Password">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2.5">
+                            <path
+                                d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                        <button onclick="openQaidaReader()"
+                            class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-800/40 border border-white/5 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-all active:scale-90 relative group"
+                            title="القارئ الرقمي">
+                            <span class="text-xl">📖</span>
+                        </button>
+                        <button id="logout-btn" class="btn-main btn-danger !h-10 !px-4 text-[10px]">
+                            خروج
+                        </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 space-y-10">
+        <div id="general-announcement-container" class="hidden animate-slide-up">
+            <div id="general-announcement-box"
+                class="glass rounded-[1.5rem] p-5 border-amber-500/20 flex items-center gap-5 relative overflow-hidden">
+                <div class="text-3xl animate-bounce">📢</div>
+                <div class="flex-1">
+                    <h5 class="font-black text-white text-[10px] mb-1 uppercase tracking-widest">
+                        تنبيه إداري
+                    </h5>
+                    <p id="general-announcement-text" class="text-sm text-slate-300 font-medium"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-down">
+            <!-- Welcome Card (Premium) -->
+            <div
+                class="md:col-span-2 glass-gradient rounded-[2.5rem] p-8 relative overflow-hidden group min-h-[180px] flex flex-col justify-center border border-white/10 hover:border-emerald-500/30 transition-all duration-500">
+                <!-- Animated Background Blobs -->
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20 animate-pulse-slow">
+                </div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -ml-20 -mb-20 animate-pulse-slow"
+                    style="animation-delay: 2s"></div>
+
+                <!-- Pattern Overlay -->
+                <div class="absolute inset-0 opacity-[0.03]"
+                    style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+                </div>
+
+                <div class="relative z-10 text-right">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span
+                            class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wider uppercase">
+                            ✨ واجهة المعلم
+                        </span>
+                    </div>
+                    <h2 class="text-3xl font-black text-white leading-tight">
+                        أهلاً بك، معلمنا <br>
+                        <span id="teacher-welcome-name"
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-600 drop-shadow-sm">...</span>
+                        👋
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-3 font-medium max-w-lg leading-relaxed">
+                        شكراً لعطائك المستمر.. <span class="text-white font-bold">أثرك يبقى</span> في قلوب أبنائنا وبناء
+                        الأجيال 🌿
+                    </p>
+                </div>
+
+                <!-- Aesthetic Icon -->
+                <div
+                    class="absolute -left-6 -bottom-6 opacity-10 group-hover:opacity-20 transition-opacity duration-700 rotate-12">
+                    <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Date Info Card (Dashed - Matches Parent Page) -->
+            <div
+                class="glass rounded-[2.5rem] p-8 border-dashed border-2 border-white/10 flex flex-col justify-center items-center text-center group hover:border-emerald-500/20 transition-colors min-h-[160px] relative overflow-hidden">
+                <div class="relative z-10 w-full">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition-transform block">📅</span>
+                    <p
+                        class="text-[10px] font-black text-slate-400 uppercase tracking-widest group-hover:text-emerald-400 transition-colors">
+                        تاريخ اليوم</p>
+                    <p id="header-date-display" class="text-xs font-bold text-white mt-1 dir-rtl">--/--/----</p>
+                    <p id="day-name-display"
+                        class="text-[10px] text-emerald-500 font-black uppercase mt-1 tracking-widest italic opacity-60">
+                        ...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaqa Selection Section (Full Width) -->
+        <div class="animate-fade-in-up">
+            <div
+                class="glass-gradient rounded-[1.5rem] sm:rounded-[2.5rem] p-6 sm:p-8 border border-white/10 flex flex-col items-center gap-4 shadow-xl">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">اختر الحلقة للبدء
+                        بالعمل</label>
+                </div>
+                <div class="w-full max-w-md relative group">
+                    <select id="teacher-halaqa-select"
+                        class="w-full h-14 bg-slate-950 rounded-2xl px-6 text-sm font-black text-center text-white border border-white/10 hover:border-emerald-500/40 cursor-pointer transition-all appearance-none shadow-2xl outline-none"></select>
+                    <div
+                        class="absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 group-hover:text-emerald-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chat-widget" class="fixed bottom-6 left-6 z-[9000] hidden animate-slide-up">
+            <div class="w-80 glass border border-white/10 rounded-[2rem] shadow-2xl flex flex-col overflow-hidden">
+                <div class="p-4 bg-slate-900/95 border-b border-white/5 flex justify-between items-center">
+                    <h4 id="chat-header-name" class="text-white font-black text-[10px] uppercase tracking-widest">
+                        المحادثة
+                    </h4>
+                    <button onclick="closeChatWindow()" class="text-slate-400 hover:text-white transition-all text-xl">
+                        ✕
+                    </button>
+                </div>
+                <div id="chat-user-status"
+                    class="bg-slate-950/50 px-4 py-1 text-[8px] border-b border-white/5 text-slate-500 italic"></div>
+                <div id="chat-messages-area"
+                    class="h-64 overflow-y-auto p-4 space-y-3 custom-scrollbar bg-slate-950/40"></div>
+                <div id="recording-indicator"
+                    class="hidden absolute bottom-full left-0 right-0 bg-red-900/90 text-white text-center py-2 text-xs font-bold animate-pulse z-10 w-full">
+                    جاري التسجيل... اضغط المايك للإيقاف والإرسال ⏹️
+                </div>
+                <form id="chat-form" class="p-3 bg-slate-900 border-t border-white/5 flex gap-2">
+                    <input type="file" id="chat-file-input" hidden accept="image/*" />
+                    <button type="button" id="btn-attach"
+                        class="text-slate-400 hover:text-white p-2 bg-slate-800 rounded-lg border border-slate-700 transition active:scale-95"
+                        title="إرسال صورة">
+                        📎
+                    </button>
+                    <button type="button" id="btn-mic"
+                        class="text-slate-400 hover:text-red-500 p-2 bg-slate-800 rounded-lg border border-slate-700 transition active:scale-95"
+                        title="تسجيل صوتي">
+                        🎙️
+                    </button>
+                    <input type="text" id="chat-input"
+                        class="flex-1 !h-10 !px-4 !text-[11px] !bg-slate-950 font-bold shadow-inner"
+                        placeholder="اكتب..." autocomplete="off" />
+                    <button type="submit"
+                        class="bg-emerald-600 hover:bg-emerald-500 text-white w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-lg active:scale-95">
+                        ➤
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="teacher-actions-wrapper" class="hidden space-y-8 animate-slide-up">
+            <div class="glass rounded-[3rem] p-4 shadow-2xl relative overflow-hidden border-white/5">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-blue-500"></div>
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-6 border-b border-white/5 pb-6">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="p-3 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-2xl shadow-inner">
+                            📝
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black text-white tracking-tight">
+                                سجل المتابعة اليومي
+                            </h3>
+                            <p class="text-[10px] text-slate-500 font-bold uppercase mt-1">
+                                رصد إنجاز الحلقة
+                            </p>
+                        </div>
+                    </div>
+                    <div id="semester-display"
+                        class="bg-emerald-900/30 text-emerald-400 px-5 py-2 rounded-full text-[10px] font-black italic">
+                        --
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <button onclick="openQuickAttendance()" class="btn-main btn-secondary flex-1 min-w-[150px]">
+                        📋 رصد سريع
+                    </button>
+                    <button onclick="saveAllStudents()" class="btn-main btn-primary flex-1 min-w-[150px]">
+                        <span>💾 حفظ الكل</span>
+                        <div id="bulk-save-spinner"
+                            class="hidden w-4 h-4 border-2 border-white/40 border-t-transparent rounded-full animate-spin">
+                        </div>
+                    </button>
+                </div>
+
+                <div id="teacher-students-list" class="space-y-6 max-h-[1000px] overflow-y-auto custom-scrollbar pb-8">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-[2.5rem] border-white/5 space-y-5">
+                    <h4 class="text-md font-black text-sky-400 flex items-center gap-3">
+                        🔔 تنويه خاص
+                    </h4>
+                    <textarea id="tool-ann-text" rows="3" class="w-full !p-4 !text-xs shadow-inner resize-none"
+                        placeholder="رسالة لطلابك..."></textarea>
+                    <button onclick="submitAnnouncement()"
+                        class="btn-main !bg-sky-600 !w-full !h-10 !text-[11px] !text-white">
+                        نشر التنويه
+                    </button>
+                </div>
+
+                <div class="glass p-8 rounded-[2.5rem] border-white/5 space-y-4">
+                    <h4 class="text-md font-black text-blue-400 flex items-center gap-3">
+                        📊 رصد اختبار
+                    </h4>
+                    <select id="tool-exam-student" class="w-full !h-10 !px-3 !text-[11px] font-bold"></select>
+                    <div class="flex gap-2">
+                        <select id="tool-exam-type" class="flex-[2] !h-10 !text-[9px] font-bold">
+                            <option value="quran-oral">قرآن شفوي</option>
+                            <option value="tajweed-written">تجويد تحريري</option>
+                            <option value="qaida-exam">اختبار قاعدة نورانية</option>
+                        </select>
+                        <input id="tool-exam-score" type="number" placeholder="0" max="50" min="0"
+                            oninput="if(this.value > 50) this.value = 50;"
+                            class="flex-1 !h-10 text-center font-black !text-md shadow-inner" />
+                    </div>
+                    <select id="tool-exam-title" class="w-full !h-10 !px-3 !text-[10px] font-bold">
+                        <option value="">اختر الدرس/العنوان...</option>
+                    </select>
+                    <button onclick="submitExam()" class="btn-main !bg-blue-600 !w-full !h-10 !text-[11px] !text-white">
+                        حفظ الاختبار
+                    </button>
+                </div>
+
+                <div class="glass p-8 rounded-[2.5rem] border-white/5 space-y-4">
+                    <h4 class="text-md font-black text-amber-400 flex items-center gap-3">
+                        📜 شهادة تكريم
+                    </h4>
+                    <select id="tool-cert-student" class="w-full !h-10 !px-3 !text-[11px] font-bold"></select>
+                    <input id="tool-cert-title" type="text" placeholder="السبب..."
+                        class="w-full !h-10 !px-3 !text-[10px] font-bold" />
+                    <button onclick="submitCertificate()"
+                        class="btn-main !bg-amber-600 !w-full !h-10 !text-[11px] !text-white">
+                        إصدار الشهادة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="teacher-halaqa-empty"
+            class="glass rounded-[3rem] py-32 text-center border-dashed border-2 border-white/10 animate-fade-in relative overflow-hidden">
+            <div class="text-6xl mb-6 opacity-20 relative z-10">📖</div>
+            <h3 class="text-lg font-black text-slate-500 relative z-10 leading-loose px-4">
+                يرجى اختيار الحلقة من القائمة المنسدلة للبدء بالتحضير
+            </h3>
+        </div>
+    </main>
+
+    <div id="ai-chat-container" style="bottom: 30px; left: 30px">
+        <div id="ai-drag-handle" class="relative group">
+            <div class="bot-pulse"></div>
+            <button onclick="toggleAIChat()"
+                class="relative w-14 h-14 bg-emerald-600 rounded-2xl shadow-2xl flex items-center justify-center text-3xl text-white border-4 border-white/15 hover:scale-110 active:scale-90 transition-all overflow-hidden group">
+                <span class="group-hover:rotate-12 transition-transform">🤖</span>
+            </button>
+        </div>
+
+        <div id="ai-chat-window"
+            class="hidden absolute bottom-16 left-0 w-[80vw] md:w-[24rem] glass rounded-[2rem] overflow-hidden border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.7)] animate-slide-up">
+            <div class="p-4 bg-slate-950/90 border-b border-white/5 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                    <span class="text-xs font-black text-white uppercase tracking-widest">مساعد المعلم الذكي</span>
+                </div>
+                <button onclick="toggleAIChat()" class="text-slate-400 hover:text-white transition-all text-xl">
+                    ✕
+                </button>
+            </div>
+            <div id="ai-messages-list"
+                class="h-72 overflow-y-auto p-5 space-y-4 custom-scrollbar bg-slate-950/30 flex flex-col">
+                <div
+                    class="bg-slate-900/95 text-slate-200 p-4 rounded-xl rounded-tl-none text-[11px] self-start max-w-[85%] border border-white/5 shadow-lg">
+                    أهلاً بك يا معلمنا! كيف يمكنني مساعدتك اليوم؟
+                </div>
+            </div>
+            <form id="ai-form" class="p-4 bg-slate-950/90 border-t border-white/5 flex gap-2">
+                <input type="text" id="ai-user-input" placeholder="اطلب المساعدة التربوية هنا..."
+                    class="flex-1 !h-10 !px-4 !text-[11px] !bg-slate-900 font-bold shadow-inner" required />
+                <button type="submit" id="ai-send-btn"
+                    class="bg-emerald-600 text-white px-4 rounded-xl hover:bg-emerald-500 transition-all">
+                    ➤
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="qr-scanner-modal"
+        class="fixed inset-0 z-[500] hidden bg-slate-950/98 backdrop-blur-3xl flex items-center justify-center p-4">
+        <div
+            class="glass rounded-[3rem] w-full max-w-md p-10 relative animate-fade-in border-emerald-500/20 shadow-2xl">
+            <button onclick="closeQRScanner()"
+                class="absolute top-8 left-8 text-slate-500 hover:text-white text-2xl transition-all">
+                ✕
+            </button>
+            <div class="text-center space-y-3">
+                <div class="text-4xl mb-4">📷</div>
+                <h3 class="text-xl font-black text-white uppercase tracking-tight">
+                    مسح كود الطالب
+                </h3>
+                <p class="text-[10px] text-emerald-500 font-bold uppercase tracking-widest leading-loose">
+                    وجه الكاميرا نحو بطاقة الطالب للتحضير السريع
+                </p>
+            </div>
+            <div id="qr-reader"
+                class="rounded-3xl overflow-hidden border-2 border-emerald-500/20 bg-black min-h-[320px] mt-8 shadow-inner">
+            </div>
+        </div>
+    </div>
+
+    <div id="scan-result-modal"
+        class="fixed inset-0 z-[600] hidden bg-slate-950/98 backdrop-blur-3xl flex items-center justify-center p-4">
+        <div
+            class="glass rounded-[3rem] w-full max-w-lg p-10 space-y-6 animate-fade-in overflow-y-auto max-h-[92vh] custom-scrollbar border-white/10 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-white/5 pb-4">
+                <h3 class="text-xl font-black text-white flex items-center gap-4">
+                    <span>📖</span> رصد السجل اليومي
+                </h3>
+                <button onclick="closeScanResult()"
+                    class="w-10 h-10 bg-white/5 rounded-full text-white text-xl flex items-center justify-center hover:bg-red-500/20 transition-all">
+                    ✕
+                </button>
+            </div>
+            <div
+                class="bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 border border-emerald-500/20 rounded-3xl p-6 text-center space-y-1 shadow-inner relative overflow-hidden">
+                <p id="scan-student-name" class="text-emerald-400 font-black text-3xl tracking-tighter">
+                    --
+                </p>
+                <span
+                    class="text-[10px] text-slate-400 font-black uppercase tracking-widest block mt-1 leading-none">رصد
+                    أداء الطالب</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-3">
+                <div class="glass p-4 rounded-2xl border-emerald-500/10 text-center bg-slate-900/40">
+                    <label class="block text-[8px] font-black text-emerald-500 uppercase mb-2">درس</label>
+                    <input type="number" id="scan-lesson"
+                        class="w-full bg-transparent text-white text-center font-black text-xl outline-none"
+                        placeholder="0" />
+                </div>
+                <div class="glass p-4 rounded-2xl border-blue-500/10 text-center bg-slate-900/40">
+                    <label class="block text-[8px] font-black text-blue-500 uppercase mb-2">مراجعة</label>
+                    <input type="number" id="scan-rev"
+                        class="w-full bg-transparent text-white text-center font-black text-xl outline-none"
+                        placeholder="0" />
+                </div>
+                <div class="glass p-4 rounded-2xl border-purple-500/10 text-center bg-slate-900/40">
+                    <label class="block text-[8px] font-black text-purple-500 uppercase mb-2">تلاوة</label>
+                    <input type="number" id="scan-tilawa"
+                        class="w-full bg-transparent text-white text-center font-black text-xl outline-none"
+                        placeholder="0" />
+                </div>
+                <div class="glass p-4 rounded-2xl border-amber-500/10 text-center bg-slate-900/40">
+                    <label class="block text-[8px] font-black text-amber-500 uppercase mb-2">واجب</label>
+                    <input type="number" id="scan-hw"
+                        class="w-full bg-transparent text-white text-center font-black text-xl outline-none"
+                        placeholder="0" />
+                </div>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-white/5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="scan-next-lesson" class="w-full !h-11 !px-4 !text-[11px] font-bold shadow-xl"
+                        placeholder="الدرس القادم..." />
+                    <input type="text" id="scan-next-rev" class="w-full !h-11 !px-4 !text-[11px] font-bold shadow-xl"
+                        placeholder="المراجعة القادمة..." />
+                </div>
+                <input type="text" id="scan-next-hw" class="w-full !h-11 !px-4 !text-[11px] font-bold shadow-xl"
+                    placeholder="التكليف الكتابي..." />
+                <textarea id="scan-notes" rows="2" class="w-full !p-4 !text-[11px] font-bold resize-none shadow-xl"
+                    placeholder="ملاحظة للأهل..."></textarea>
+            </div>
+
+            <label
+                class="flex items-center justify-between glass p-5 rounded-2xl border-yellow-500/20 cursor-pointer hover:bg-yellow-500/5 transition-all shadow-lg group">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl group-hover:rotate-12 transition-transform">🌟</span><span
+                        class="text-xs font-black text-yellow-500 uppercase tracking-widest">منح نجمة تميز</span>
+                </div>
+                <input type="checkbox" id="scan-star" class="w-6 h-6 accent-yellow-500 cursor-pointer" />
+            </label>
+
+            <button onclick="confirmScanSave()" class="btn-main btn-primary !w-full !h-14">
+                اعتماد السجل وحفظه ✅
+            </button>
+        </div>
+    </div>
+
+    <div id="student-report-modal"
+        class="fixed inset-0 z-[550] hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
+        <div
+            class="glass rounded-[3rem] w-full max-w-3xl p-10 relative flex flex-col max-h-[90vh] border-white/10 shadow-2xl">
+            <div class="flex justify-between items-center mb-6 border-b border-white/5 pb-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-2xl">📊</span>
+                    <h3 class="text-xl font-black text-white tracking-tight">
+                        تقرير الطالب:
+                        <span id="report-student-name" class="text-emerald-400">--</span>
+                    </h3>
+                </div>
+                <button onclick="closeReportModal()"
+                    class="w-10 h-10 bg-white/5 rounded-full text-slate-400 hover:text-white flex items-center justify-center text-2xl transition-all">
+                    ✕
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scrollbar pr-2" id="student-report-content"></div>
+        </div>
+    </div>
+
+    <div id="quick-attendance-modal"
+        class="fixed inset-0 z-[700] hidden bg-slate-950/98 backdrop-blur-3xl flex items-center justify-center p-4">
+        <div class="glass rounded-[3rem] w-full max-w-md p-10 flex flex-col max-h-[85vh] shadow-2xl border-white/5">
+            <div class="flex justify-between items-center mb-6 border-b border-white/5 pb-6 text-right">
+                <h3 class="text-xl font-black text-white tracking-tight">
+                    رصد الغياب السريع
+                </h3>
+                <button onclick="document.getElementById('quick-attendance-modal').classList.add('hidden')"
+                    class="w-10 h-10 bg-white/5 rounded-full text-white text-2xl flex items-center justify-center hover:bg-red-500/20 transition-all">
+                    ✕
+                </button>
+            </div>
+            <div id="quick-attendance-list"
+                class="flex-1 overflow-y-auto custom-scrollbar space-y-3 p-2 bg-slate-950/20 rounded-2xl shadow-inner">
+            </div>
+            <div class="pt-6 mt-6 border-t border-white/5">
+                <button onclick="applyQuickAttendance()"
+                    class="btn-main btn-primary !w-full !h-14 shadow-lg shadow-emerald-900/30">
+                    اعتماد الكشف وحفظ الحضور ✅
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="password-modal"
+        class="fixed inset-0 z-[130] hidden bg-slate-950/98 backdrop-blur-2xl flex items-center justify-center p-4">
+        <div
+            class="glass border border-white/10 rounded-[3rem] w-full max-w-sm p-12 relative animate-fade-in text-center shadow-2xl">
+            <button onclick="closePasswordModal()"
+                class="absolute top-10 left-10 text-slate-400 hover:text-white transition-all text-2xl">
+                ✕
+            </button>
+            <div
+                class="w-20 h-20 bg-amber-500/10 rounded-3xl flex items-center justify-center text-5xl mx-auto mb-8 shadow-inner border border-amber-500/10">
+                🔐
+            </div>
+            <h3 class="text-2xl font-black text-white leading-tight">
+                تغيير كلمة المرور
+            </h3>
+            <form onsubmit="handlePasswordChange(event)" class="space-y-6 mt-10">
+                <input type="password" id="new-password-input" required minlength="6"
+                    class="w-full !h-16 !px-8 !text-center !text-xl font-black tracking-widest glass-input rounded-2xl shadow-inner"
+                    placeholder="••••••" />
+                <button type="submit"
+                    class="btn-main !w-full !bg-amber-600 hover:!bg-amber-500 !h-14 rounded-2xl shadow-xl shadow-amber-900/40">
+                    تحديث الآن ✅
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="status-icon-template" class="hidden"></div>
+
+    <footer class="relative z-10 border-t border-white/5 py-12 text-center mt-20">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-6 opacity-30">
+            <img src="img/logo2.png" alt="Footer Logo" class="h-10 grayscale brightness-200" />
+            <p class="text-[9px] text-slate-600 font-black uppercase tracking-[0.5em]">
+                المنظومة الرقمية الموحدة - أكاديمية بر الوالدين
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
+
+    <script src="js/services/chat-service.js"></script>
+    <script src="js/core/firebase-init.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/ui-system.js"></script>
+    <script src="js/core/auth-guard.js"></script>
+    <script src="js/services/ai-service.js"></script>
+    <script src="js/services/auth-service.js"></script>
+    <script src="js/services/data-service.js"></script>
+    <script src="js/services/report-service.js"></script>
+    <script src="js/services/user-service.js"></script>
+    <script src="js/services/qaida-service.js"></script>
+    <script src="js/pages/teacher-page.js"></script>
+
+    <script>
+        // Assistant Bot Draggable System (Admin Matched)
+        const dragElement = document.getElementById("ai-chat-container");
+        let pos1 = 0,
+            pos2 = 0,
+            pos3 = 0,
+            pos4 = 0;
+
+        // Restore saved position
+        const savedPos = JSON.parse(localStorage.getItem("teacherBotPos"));
+        if (savedPos) {
+            dragElement.style.top = savedPos.top + "px";
+            dragElement.style.left = savedPos.left + "px";
+            dragElement.style.bottom = "auto";
+            dragElement.style.right = "auto";
+        }
+
+        dragElement.onmousedown = dragMouseDown;
+        dragElement.ontouchstart = dragTouchStart;
+
+        function dragMouseDown(e) {
+            if (
+                e.target.closest("#ai-chat-window") ||
+                e.target.tagName === "INPUT" ||
+                e.target.tagName === "BUTTON"
+            )
+                return;
+            e.preventDefault();
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+        }
+
+        function dragTouchStart(e) {
+            if (e.target.closest("#ai-chat-window") || e.target.tagName === "INPUT")
+                return;
+            pos3 = e.touches[0].clientX;
+            pos4 = e.touches[0].clientY;
+            document.ontouchend = closeDragElement;
+            document.ontouchmove = elementTouchDrag;
+        }
+
+        function elementDrag(e) {
+            e.preventDefault();
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            updatePosition();
+        }
+
+        function elementTouchDrag(e) {
+            pos1 = pos3 - e.touches[0].clientX;
+            pos2 = pos4 - e.touches[0].clientY;
+            pos3 = e.touches[0].clientX;
+            pos4 = e.touches[0].clientY;
+            updatePosition();
+        }
+
+        function updatePosition() {
+            let newTop = dragElement.offsetTop - pos2;
+            let newLeft = dragElement.offsetLeft - pos1;
+            const padding = 20;
+            if (newTop < padding) newTop = padding;
+            if (newTop > window.innerHeight - dragElement.offsetHeight - padding)
+                newTop = window.innerHeight - dragElement.offsetHeight - padding;
+            if (newLeft < padding) newLeft = padding;
+            if (newLeft > window.innerWidth - dragElement.offsetWidth - padding)
+                newLeft = window.innerWidth - dragElement.offsetWidth - padding;
+
+            dragElement.style.top = newTop + "px";
+            dragElement.style.left = newLeft + "px";
+            dragElement.style.bottom = "auto";
+            dragElement.style.right = "auto";
+        }
+
+        function closeDragElement() {
+            localStorage.setItem(
+                "teacherBotPos",
+                JSON.stringify({
+                    top: dragElement.offsetTop,
+                    left: dragElement.offsetLeft,
+                })
+            );
+            document.onmouseup = null;
+            document.onmousemove = null;
+            document.ontouchend = null;
+            document.ontouchmove = null;
+        }
+
+        function toggleAIChat() {
+            const chatWin = document.getElementById("ai-chat-window");
+            chatWin.classList.toggle("hidden");
+        }
+
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                const loader = document.getElementById("initial-loader");
+                if (loader) {
+                    loader.style.opacity = "0";
+                    setTimeout(() => loader.style.display = "none", 400);
+                }
+            }, 800);
+        });
+    </script>
+    <!-- Qaida Reader Modal (Premium Dark/Glass Theme) -->
+    <div id="qaida-reader-modal"
+        class="fixed inset-0 z-[10001] hidden bg-slate-950/95 backdrop-blur-2xl flex flex-col animate-fade-in text-white"
+        dir="rtl">
+
+        <!-- Ambient Background Effects -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+            <div
+                class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-emerald-500/20 rounded-full blur-[100px] animate-pulse-slow">
+            </div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-600/20 rounded-full blur-[100px] animate-pulse-slow"
+                style="animation-delay: 2s"></div>
+        </div>
+
+        <!-- Header (Glass) -->
+        <div class="h-16 flex items-center justify-between px-4 border-b border-white/5 bg-slate-900/40 relative z-10">
+            <button onclick="closeQaidaReader()"
+                class="w-10 h-10 rounded-xl hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-red-400 transition-all text-xl font-bold border border-transparent hover:border-white/10">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-3">
+                <button onclick="changeQaidaLesson(1)"
+                    class="w-10 h-10 rounded-xl bg-slate-800/50 border border-white/5 hover:bg-emerald-500/20 hover:text-emerald-400 hover:border-emerald-500/50 flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none"
+                    id="btn-next-lesson">
+                    🡆
+                </button>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-emerald-500/20 blur-md rounded-lg"></div>
+                    <span id="reader-page-num"
+                        class="relative text-lg font-black text-white font-mono w-10 h-10 flex items-center justify-center bg-slate-950/50 rounded-lg border border-emerald-500/30 shadow-lg">1</span>
+                </div>
+                <button onclick="changeQaidaLesson(-1)"
+                    class="w-10 h-10 rounded-xl bg-slate-800/50 border border-white/5 hover:bg-emerald-500/20 hover:text-emerald-400 hover:border-emerald-500/50 flex items-center justify-center transition-all disabled:opacity-30 disabled:pointer-events-none"
+                    id="btn-prev-lesson">
+                    🡄
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-6 flex justify-center relative z-10">
+            <!-- Dynamic Content Container -->
+            <div id="reader-content" class="w-full max-w-5xl my-auto flex flex-col min-h-[500px]">
+                <!-- Injected Here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Focus Modal (Bottom Sheet on Mobile, Center Modal on Desktop) -->
+    <div id="focus-modal"
+        class="fixed inset-0 z-[20000] hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm"
+        onclick="if(event.target === this) closeFocusModal()">
+        <div
+            class="bg-slate-900 border border-emerald-500/30 w-full sm:w-auto sm:min-w-[400px] sm:max-w-[90vw] sm:rounded-3xl rounded-t-3xl p-6 sm:p-8 flex flex-col items-center gap-6 animate-slide-up shadow-2xl relative">
+
+            <button onclick="closeFocusModal()"
+                class="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Large Content -->
+            <div id="focus-content"
+                class="text-6xl sm:text-7xl md:text-8xl font-serif font-bold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] mt-4 text-center break-words max-w-full">
+            </div>
+
+            <!-- Hint -->
+            <div id="focus-hint"
+                class="text-xl sm:text-2xl text-emerald-200 font-serif text-center leading-relaxed px-4 py-2 bg-white/5 rounded-xl border border-white/5 w-full">
+            </div>
+
+            <!-- Audio Controls -->
+            <button id="focus-audio-btn"
+                class="btn-main w-full justify-center bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/30 hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                استماع للنطق
+            </button>
+
+            <!-- Navigation Controls -->
+            <div class="flex items-center justify-between w-full mt-2 gap-4">
+                <button onclick="navigateModal(-1)"
+                    class="flex-1 bg-white/5 hover:bg-white/10 text-white py-3 rounded-xl transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    id="modal-prev-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    <span>السابق</span>
+                </button>
+                <button onclick="navigateModal(1)"
+                    class="flex-1 bg-white/5 hover:bg-white/10 text-white py-3 rounded-xl transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    id="modal-next-btn">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script References -->
+    <script src="js/data/qaida-content.js"></script>
+    <script>
+        // Qaida Reader Logic (Embedded for Speed)
+        let currentReaderLesson = 1;
+
+        function openQaidaReader(lesson = 1) {
+            currentReaderLesson = lesson;
+            document.getElementById('qaida-reader-modal').classList.remove('hidden');
+            renderQaidaPage();
+        }
+
+        function closeQaidaReader() {
+            document.getElementById('qaida-reader-modal').classList.add('hidden');
+        }
+
+        function changeQaidaLesson(dir) {
+            const newLesson = currentReaderLesson + dir;
+            if (QAIDA_BOOK_DATA[newLesson]) {
+                currentReaderLesson = newLesson;
+                renderQaidaPage();
+            }
+        }
+
+        function renderQaidaPage() {
+            const data = QAIDA_BOOK_DATA[currentReaderLesson];
+            if (!data) return;
+
+            // Sync only existing elements
+            document.getElementById('reader-page-num').textContent = currentReaderLesson;
+
+            // Update Navigation Buttons (Teacher preserved context)
+            document.getElementById('btn-prev-lesson').disabled = !QAIDA_BOOK_DATA[currentReaderLesson - 1];
+            document.getElementById('btn-next-lesson').disabled = !QAIDA_BOOK_DATA[currentReaderLesson + 1];
+
+            const container = document.getElementById('reader-content');
+
+            // --- EXACT COPY FROM STUDENT.HTML ---
+            // Grid Columns
+            let gridClass = 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 sm:gap-3 md:gap-4';
+            if (data.layout === 'grid-4') gridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3';
+
+            // Lesson Audio Button
+            const audioBtn = data.audio ? `
+                <button onclick="playLessonAudio('${data.audio}')" class="btn-main font-serif relative group overflow-hidden border border-emerald-500/30 bg-emerald-900/30 hover:bg-emerald-800/50 text-emerald-100 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                        استماع للدرس
+                    </span>
+                </button>
+            ` : '';
+
+            const html = `
+                <div class="flex flex-col gap-6 animate-slide-up pb-32">
+                    <!-- Header -->
+                    <div class="flex flex-col items-center gap-4">
+                        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl leading-relaxed text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-white to-emerald-200 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]" style="font-family: 'Amiri', serif;">
+                            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                        </h2>
+                        ${audioBtn}
+                    </div>
+
+                    <!-- Title Header (Glass Cards) -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center items-stretch">
+                        <!-- Right: Title -->
+                        <div class="flex-1 bg-gradient-to-br from-emerald-900/80 to-emerald-800/80 border border-emerald-500/30 rounded-2xl p-4 flex items-center justify-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <span class="font-bold text-lg sm:text-2xl font-serif text-emerald-100 shadow-black drop-shadow-md relative z-10">
+                                ${data.title}
+                            </span>
+                        </div>
+                        <!-- Left: Subtitle -->
+                        <div class="flex-1 bg-gradient-to-br from-rose-900/80 to-rose-800/80 border border-rose-500/30 rounded-2xl p-4 flex items-center justify-center relative overflow-hidden group">
+                             <div class="absolute inset-0 bg-rose-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <span class="font-bold text-lg sm:text-2xl font-serif text-rose-100 shadow-black drop-shadow-md relative z-10">
+                                ${data.subtitle}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid or Images -->
+                    <div class="glass-gradient rounded-[2rem] p-4 sm:p-8 border border-white/10 shadow-2xl relative">
+                        ${data.layout === 'image' ? `
+                            <div class="flex flex-col gap-4">
+                                ${data.content.map(img => `
+                                    <div class="rounded-xl overflow-hidden border border-white/10 shadow-lg relative group">
+                                         <img src="${img.url}" alt="${img.hint || 'Image'}" class="w-full h-auto object-contain bg-white/95">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : `
+                        <div class="grid ${gridClass}" dir="rtl">
+                            ${data.content.map((char, index) => {
+                // Store item data in JSON for click handler
+                const charJson = JSON.stringify(char).replace(/"/g, '&quot;');
+
+                // Dynamic Font Size Logic
+                let fontSizeClass = "text-4xl sm:text-5xl md:text-6xl lg:text-7xl";
+                let rawText = char.text || "";
+                // Strip diacritics for length calculation
+                const strippedText = rawText.replace(/[\u064B-\u065F\u0670\u0610-\u061A]/g, "");
+
+                let wrapClass = "whitespace-nowrap";
+                if (strippedText.length >= 20) {
+                    fontSizeClass = "text-[10px] sm:text-xs md:text-sm lg:text-base";
+                    wrapClass = "whitespace-normal text-center leading-tight";
+                } else if (strippedText.length >= 12) {
+                    fontSizeClass = "text-xs sm:text-sm md:text-base lg:text-lg";
+                    wrapClass = "whitespace-normal text-center leading-tight";
+                } else if (strippedText.length >= 5) {
+                    fontSizeClass = "text-xl sm:text-2xl md:text-3xl lg:text-4xl";
+                } else if (strippedText.length >= 4) {
+                    fontSizeClass = "text-2xl sm:text-3xl md:text-4xl lg:text-5xl";
+                } else if (strippedText.length >= 3) {
+                    fontSizeClass = "text-3xl sm:text-4xl md:text-5xl lg:text-6xl";
+                }
+
+                let content = '';
+                if (char.img) {
+                    content = `<img src="${char.img}" class="h-16 sm:h-20 md:h-24 object-contain drop-shadow-md brightness-110" alt="${char.hint}">`;
+                } else if (char.html) {
+                    content = char.html
+                        .replace(/text-black/g, 'text-white')
+                        .replace(/text-rose-400/g, 'text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.5)]')
+                        .replace(/text-emerald-400/g, 'text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]')
+                        .replace(/text-cyan-300/g, 'text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]');
+                } else {
+                    content = `<span class="text-white drop-shadow-md">${char.text}</span>`;
+                }
+
+                // Indicator for Audio availability
+                const audioIndicator = char.audio ?
+                    `<div class="absolute bottom-2 right-2 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_5px_currentColor]"></div>` : '';
+
+                return `
+                                                <div id="qaida-item-${index}" onclick="openFocusModal(${charJson}, ${index})" class="min-h-[120px] sm:min-h-[150px] flex flex-col items-center justify-center bg-slate-950/40 border border-white/5 rounded-2xl relative hover:bg-white/5 hover:border-emerald-500/30 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all duration-200 cursor-pointer active:scale-95 group p-2">
+                                                    ${audioIndicator}
+                                                    <div class="w-full flex items-center justify-center ${wrapClass} ${fontSizeClass} font-serif">
+                                                        ${content}
+                                                    </div>
+                                                </div>
+                                            `;
+            }).join('')}
+                        </div>
+                        `}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // --- EXACT MODAL COPY FROM STUDENT.HTML ---
+        let currentFocusIndex = -1;
+
+        function openFocusModal(item, index) {
+            currentFocusIndex = index;
+            const modal = document.getElementById('focus-modal');
+            const contentValues = document.getElementById('focus-content');
+            const hintValues = document.getElementById('focus-hint');
+            const audioBtn = document.getElementById('focus-audio-btn');
+
+            // Dynamic Modal Font Size
+            let modalFontSize = "text-6xl sm:text-7xl md:text-8xl";
+            if (item.text && item.text.length > 10) modalFontSize = "text-3xl sm:text-4xl md:text-5xl";
+
+            contentValues.className = `font-serif font-bold text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] mt-4 text-center break-words max-w-full ${modalFontSize}`;
+
+            if (item.img) {
+                contentValues.innerHTML = `<img src="${item.img}" class="h-32 sm:h-48 object-contain drop-shadow-2xl brightness-110" alt="${item.hint}">`;
+            } else if (item.html) {
+                contentValues.innerHTML = item.html
+                    .replace(/text-black/g, 'text-white')
+                    .replace(/text-rose-400/g, 'text-rose-400 drop-shadow-[0_0_15px_rgba(251,113,133,0.6)]')
+                    .replace(/text-emerald-400/g, 'text-emerald-400 drop-shadow-[0_0_15px_rgba(52,211,153,0.6)]')
+                    .replace(/text-cyan-300/g, 'text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,0.6)]');
+            } else {
+                contentValues.textContent = item.text;
+            }
+
+            // Set Hint
+            hintValues.textContent = item.hint || '...';
+            hintValues.classList.toggle('hidden', !item.hint);
+
+            // Audio Handling with logic from student
+            audioBtn.classList.remove('hidden');
+            audioBtn.onclick = () => {
+                if (typeof item.audio === 'object' && item.audio.url) {
+                    const indAudio = new Audio(item.audio.url);
+                    indAudio.currentTime = item.audio.start || 0;
+                    indAudio.play();
+                    if (item.audio.end) {
+                        const checkTime = () => {
+                            if (indAudio.currentTime >= item.audio.end) {
+                                indAudio.pause();
+                                indAudio.removeEventListener('timeupdate', checkTime);
+                            }
+                        };
+                        indAudio.addEventListener('timeupdate', checkTime);
+                    }
+                }
+                else if (typeof item.audio === 'string' && item.audio.length > 0) {
+                    const indAudio = new Audio(item.audio);
+                    indAudio.play();
+                }
+                else {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        const utterance = new SpeechSynthesisUtterance(item.text);
+                        utterance.lang = 'ar-SA';
+                        utterance.rate = 0.8;
+                        window.speechSynthesis.speak(utterance);
+                    }
+                }
+            };
+
+            // Navigation Sync
+            const currentLessonData = QAIDA_BOOK_DATA[currentReaderLesson];
+            document.getElementById('modal-prev-btn').disabled = (index <= 0);
+            document.getElementById('modal-next-btn').disabled = (index >= currentLessonData.content.length - 1);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFocusModal() {
+            document.getElementById('focus-modal').classList.add('hidden');
+            document.getElementById('focus-modal').classList.remove('flex');
+            // If any speech is playing
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function navigateModal(direction) {
+            const currentLessonData = QAIDA_BOOK_DATA[currentReaderLesson];
+            if (!currentLessonData || !currentLessonData.content) return;
+
+            const newIndex = currentFocusIndex + direction;
+            if (newIndex >= 0 && newIndex < currentLessonData.content.length) {
+                openFocusModal(currentLessonData.content[newIndex], newIndex);
+            }
+        }
+
+        // Simple Audio Play for Teacher Context
+        let readerAudio = new Audio();
+        function playLessonAudio(url) {
+            if (!url) return;
+            readerAudio.src = url;
+            readerAudio.play();
+        }
+    </script>
+</body>
+
+</html>

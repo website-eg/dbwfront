@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أكاديمية بر الوالدين - أكاديمية تحفيظ القرآن</title>
+  <meta name="description"
+    content="أكاديمية بر الوالدين لتحفيظ القرآن الكريم وعلومه - منصة تعليمية متكاملة لتعليم كتاب الله" />
+  <link rel="shortcut icon" href="img/logo2.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#10b981",
+            "primary-dark": "#059669",
+            "primary-light": "#34d399",
+            accent: "#fbbf24",
+          },
+          fontFamily: {
+            sans: ["Cairo", "sans-serif"],
+          },
+          animation: {
+            float: "float 6s ease-in-out infinite",
+            glow: "glow 2s ease-in-out infinite alternate",
+            "slide-up": "slideUp 0.6s ease-out",
+          },
+          keyframes: {
+            float: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-20px)" },
+            },
+            glow: {
+              from: { boxShadow: "0 0 20px rgba(16, 185, 129, 0.2)" },
+              to: { boxShadow: "0 0 40px rgba(16, 185, 129, 0.4)" },
+            },
+            slideUp: {
+              from: { opacity: "0", transform: "translateY(30px)" },
+              to: { opacity: "1", transform: "translateY(0)" },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .glass {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg,
+          #10b981 0%,
+          #34d399 50%,
+          #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-pattern {
+      background-image: radial-gradient(circle at 20% 50%,
+          rgba(16, 185, 129, 0.15) 0%,
+          transparent 50%),
+        radial-gradient(circle at 80% 20%,
+          rgba(59, 130, 246, 0.1) 0%,
+          transparent 40%),
+        radial-gradient(circle at 40% 80%,
+          rgba(251, 191, 36, 0.08) 0%,
+          transparent 40%);
+    }
+
+    .card-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-shine::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.03),
+          transparent);
+      transition: left 0.5s;
+    }
+
+    .card-shine:hover::before {
+      left: 100%;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-50 font-sans selection:bg-emerald-500 selection:text-white overflow-x-hidden">
+  <!-- Background Effects -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute top-1/2 -left-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-float"
+      style="animation-delay: -3s"></div>
+    <div class="absolute bottom-20 right-1/4 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl animate-float"
+      style="animation-delay: -1.5s"></div>
+  </div>
+
+  <div class="relative min-h-screen">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+      <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 sm:h-20 items-center justify-between">
+          <!-- Logo -->
+          <a href="/" class="flex items-center gap-3 group">
+            <div class="relative">
+              <div
+                class="absolute inset-0 bg-emerald-500/20 rounded-2xl blur-xl group-hover:bg-emerald-500/30 transition-all">
+              </div>
+              <div
+                class="relative h-12 w-12 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-emerald-500/30 p-2 shadow-xl group-hover:border-emerald-500/50 transition-all">
+                <img src="img/logo2.png" alt="أكاديمية بر الوالدين" class="w-full h-full object-contain" />
+              </div>
+            </div>
+            <div class="hidden sm:block">
+              <p class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                أكاديمية بر الوالدين
+              </p>
+              <p class="text-[10px] text-slate-400">
+                منصة تحفيظ القرآن الكريم
+              </p>
+            </div>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:flex items-center gap-1">
+            <a href="#about"
+              class="px-4 py-2 text-sm text-slate-300 hover:text-emerald-400 hover:bg-emerald-500/5 rounded-xl transition-all">من
+              نحن</a>
+            <a href="#features"
+              class="px-4 py-2 text-sm text-slate-300 hover:text-emerald-400 hover:bg-emerald-500/5 rounded-xl transition-all">المميزات</a>
+            <a href="#contact"
+              class="px-4 py-2 text-sm text-slate-300 hover:text-emerald-400 hover:bg-emerald-500/5 rounded-xl transition-all">تواصل
+              معنا</a>
+            <a href="features.html#reviews-display-section"
+              class="px-4 py-2 text-sm text-slate-300 hover:text-emerald-400 hover:bg-emerald-500/5 rounded-xl transition-all">الآراء</a>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a href="features.html#register-section"
+              class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-500/50 rounded-xl transition-all hover:bg-amber-500/5">
+              <span>📝</span>
+              <span>التحاق</span>
+            </a>
+            <a href="login.html"
+              class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all hover:scale-105 active:scale-95">
+              <span>دخول المنصة</span>
+              <span>←</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center hero-pattern pt-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Hero Content -->
+          <div class="text-center lg:text-right space-y-8 animate-slide-up">
+            <!-- Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              <span class="relative flex h-2 w-2">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="text-xs font-medium text-emerald-300">المنظومة الإلكترونية الحديثة</span>
+            </div>
+
+            <!-- Title -->
+            <div class="space-y-4">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
+                <span class="text-white">أكاديمية</span>
+                <br />
+                <span class="gradient-text">بر الوالدين</span>
+              </h1>
+              <h2 class="text-xl sm:text-2xl font-semibold text-slate-300">
+                لتحفيظ القرآن الكريم وعلومه
+              </h2>
+            </div>
+
+            <!-- Description -->
+            <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              بيئة تربوية آمنة لتعليم كتاب الله، مدعومة بمنصة ذكية لمتابعة
+              الحفظ والمراجعة والتواصل المستمر مع أولياء الأمور.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+              <a href="login.html"
+                class="group inline-flex items-center gap-3 px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 rounded-2xl shadow-xl shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all hover:scale-105 active:scale-95">
+                <span>🚀</span>
+                <span>دخول المنصة</span>
+                <span class="group-hover:translate-x-1 transition-transform">←</span>
+              </a>
+
+              <a href="features.html#register-section"
+                class="inline-flex items-center gap-3 px-8 py-4 text-base font-bold text-slate-900 bg-gradient-to-r from-amber-400 to-amber-500 rounded-2xl shadow-xl shadow-amber-500/30 hover:shadow-amber-500/50 transition-all hover:scale-105 active:scale-95">
+                <span>📝</span>
+                <span>طلب التحاق</span>
+              </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800">
+              <div class="text-center">
+                <p class="text-2xl sm:text-3xl font-black text-emerald-400">
+                  +14
+                </p>
+                <p class="text-xs text-slate-500 mt-1">سنة خبرة</p>
+              </div>
+              <div class="text-center border-x border-slate-800">
+                <p class="text-2xl sm:text-3xl font-black text-emerald-400">
+                  +500
+                </p>
+                <p class="text-xs text-slate-500 mt-1">طالب وطالبة</p>
+              </div>
+              <div class="text-center">
+                <p class="text-2xl sm:text-3xl font-black text-emerald-400">
+                  +20
+                </p>
+                <p class="text-xs text-slate-500 mt-1">حلقة تعليمية</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Card -->
+          <div class="relative lg:block animate-slide-up" style="animation-delay: 0.2s">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-blue-500/10 rounded-3xl blur-3xl">
+            </div>
+            <div class="relative glass border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+              <!-- Card Header -->
+              <div
+                class="absolute -top-4 right-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500 text-slate-900 text-xs font-bold shadow-lg">
+                <span>⭐</span>
+                <span>رعاية تربوية شاملة</span>
+              </div>
+
+              <div class="space-y-6 mt-4">
+                <!-- Features List -->
+                <div class="bg-slate-900/50 rounded-2xl p-5 border border-slate-800">
+                  <h3 class="text-sm font-bold text-emerald-400 mb-4 flex items-center gap-2">
+                    <span>✨</span>
+                    <span>مزايا المنصة الرقمية</span>
+                  </h3>
+                  <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                      <span
+                        class="flex-shrink-0 w-6 h-6 bg-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 text-xs">✓</span>
+                      <span class="text-sm text-slate-300">متابعة فورية للحفظ والمراجعة</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span
+                        class="flex-shrink-0 w-6 h-6 bg-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 text-xs">✓</span>
+                      <span class="text-sm text-slate-300">تقارير يومية وشهرية لولي الأمر</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span
+                        class="flex-shrink-0 w-6 h-6 bg-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 text-xs">✓</span>
+                      <span class="text-sm text-slate-300">نظام نجوم وجوائز تحفيزي</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <span
+                        class="flex-shrink-0 w-6 h-6 bg-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 text-xs">✓</span>
+                      <span class="text-sm text-slate-300">حجز مواعيد السرد الكامل</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                  <div
+                    class="card-shine bg-slate-900/50 rounded-2xl p-4 border border-slate-800 text-center hover:border-emerald-500/30 transition-all">
+                    <div class="text-2xl mb-2">📖</div>
+                    <p class="text-sm font-bold text-white">حلقات متنوعة</p>
+                    <p class="text-[10px] text-slate-500 mt-1">
+                      لكل المستويات والأعمار
+                    </p>
+                  </div>
+                  <div
+                    class="card-shine bg-slate-900/50 rounded-2xl p-4 border border-slate-800 text-center hover:border-emerald-500/30 transition-all">
+                    <div class="text-2xl mb-2">👨‍🏫</div>
+                    <p class="text-sm font-bold text-white">معلمون أكفاء</p>
+                    <p class="text-[10px] text-slate-500 mt-1">
+                      إجازات وسند متصل
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <a href="#about"
+          class="flex flex-col items-center gap-2 text-slate-500 hover:text-emerald-400 transition-colors">
+          <span class="text-xs">اكتشف المزيد</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-20 sm:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <span
+            class="inline-block px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400 mb-4">من
+            نحن</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">
+            أكاديمية بر الوالدين
+          </h2>
+          <p class="text-slate-400 max-w-2xl mx-auto">
+            محضن قرآني يهدف إلى غرس حب كتاب الله في نفوس الناشئة
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- About Content -->
+          <div class="space-y-6">
+            <p class="text-slate-300 leading-relaxed">
+              أكاديمية بر الوالدين هي محضن قرآني يهدف إلى غرس حب كتاب الله في
+              نفوس الناشئة، وتعليمهم تلاوته وحفظه بضبط وإتقان، وفق منهجية
+              متدرجة تراعي الفروق الفردية.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              نتميز بدمج الأصالة في التعليم مع المعاصرة في الإدارة، من خلال
+              منصة إلكترونية تربط الطالب والمعلم وولي الأمر في منظومة واحدة
+              لضمان أفضل النتائج.
+            </p>
+
+            <div id="about-extended" class="hidden space-y-6">
+              <p class="text-slate-300 leading-relaxed">
+                تُعَدّ دار برّ الوالدين مؤسسةً تربويّةً تعليميةً مرخَّصة،
+                تُشرف عليها إدارة متخصّصة تُعنى بتحفيظ القرآن الكريم وتعليم
+                علومه. وقد تأسست الدار — بفضل اللّٰهِ تعالى — منذ أكثر من
+                أربعة عشر عامًا في قرية المالحة – مركز المنصورة – محافظة
+                الدقهلية عام ٢٠١١ م.
+              </p>
+              <p class="text-slate-300 leading-relaxed">
+                تضم الدار حلقاتٍ تعليمية متعدّدة، مُقسَّمة وفق المراحل العمرية
+                ومستويات الطلاب والطالبات، بما يضمن تعليمًا تدريجيًا منضبطًا
+                يُسهم في رفع مستوى الإتقان وجودة التحصيل.
+              </p>
+            </div>
+
+            <button onclick="toggleAbout()" id="toggle-about-btn"
+              class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 text-sm font-bold transition-colors">
+              <span>اقرأ المزيد</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+
+            <!-- Supervisor Card -->
+            <div class="mt-8 p-5 glass rounded-2xl border border-slate-800 flex items-center gap-4">
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-slate-800 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl">
+                👤
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-500 font-medium mb-1">
+                  المشرف العام على الدار
+                </p>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-bold text-white">
+                    الشيخ / محمد يسري كيوان
+                  </h3>
+                  <svg class="w-4 h-4 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features Grid -->
+          <div id="features" class="grid grid-cols-2 gap-4">
+            <div
+              class="card-shine glass rounded-2xl p-6 border border-slate-800 hover:border-emerald-500/30 transition-all group">
+              <div
+                class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                📚
+              </div>
+              <h3 class="font-bold text-white mb-2">مناهج متدرجة</h3>
+              <p class="text-xs text-slate-400">
+                برامج تناسب جميع المستويات والأعمار
+              </p>
+            </div>
+            <div
+              class="card-shine glass rounded-2xl p-6 border border-slate-800 hover:border-emerald-500/30 transition-all group">
+              <div
+                class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                ⭐
+              </div>
+              <h3 class="font-bold text-white mb-2">نظام تحفيزي</h3>
+              <p class="text-xs text-slate-400">نجوم وجوائز لتشجيع الطلاب</p>
+            </div>
+            <div
+              class="card-shine glass rounded-2xl p-6 border border-slate-800 hover:border-emerald-500/30 transition-all group">
+              <div
+                class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                📊
+              </div>
+              <h3 class="font-bold text-white mb-2">تقارير ذكية</h3>
+              <p class="text-xs text-slate-400">متابعة مستمرة لولي الأمر</p>
+            </div>
+            <div
+              class="card-shine glass rounded-2xl p-6 border border-slate-800 hover:border-emerald-500/30 transition-all group">
+              <div
+                class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                🎓
+              </div>
+              <h3 class="font-bold text-white mb-2">إجازات معتمدة</h3>
+              <p class="text-xs text-slate-400">شهادات بسند متصل</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-20 sm:py-32 bg-slate-900/30">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <span
+            class="inline-block px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400 mb-4">تواصل
+            معنا</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">
+            نسعد بتواصلكم
+          </h2>
+          <p class="text-slate-400 max-w-2xl mx-auto">
+            يسعدنا استقبال استفساراتكم واقتراحاتكم في أي وقت
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Contact Info -->
+          <div class="glass rounded-3xl p-8 border border-slate-800">
+            <h3 class="text-xl font-bold text-white mb-6">بيانات التواصل</h3>
+            <div class="space-y-6">
+              <div
+                class="flex items-center gap-4 p-4 bg-slate-900/50 rounded-2xl border border-slate-800 hover:border-emerald-500/30 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-xl">
+                  📞
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 mb-1">رقم الهاتف</p>
+                  <p class="text-white font-bold dir-ltr">01080370002</p>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-4 p-4 bg-slate-900/50 rounded-2xl border border-slate-800 hover:border-emerald-500/30 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-xl">
+                  📧
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 mb-1">البريد الإلكتروني</p>
+                  <p class="text-white font-bold">darbw.info@gmail.com</p>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-4 p-4 bg-slate-900/50 rounded-2xl border border-slate-800 hover:border-emerald-500/30 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-xl">
+                  📍
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 mb-1">العنوان</p>
+                  <p class="text-white font-bold">
+                    المالحة - المنصورة - الدقهلية
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="glass rounded-3xl p-8 border border-slate-800">
+            <h3 class="text-xl font-bold text-white mb-2">إرسال رسالة</h3>
+            <p class="text-xs text-slate-500 mb-6">
+              ستصل رسالتك إلى إدارة الأكاديمية مباشرة
+            </p>
+
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2">الاسم الكريم</label>
+                <input type="text" id="contact-name" required
+                  class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                  placeholder="أدخل اسمك" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2">رقم الهاتف</label>
+                <input type="tel" id="contact-phone" required
+                  class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                  placeholder="01xxxxxxxxx" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2">الرسالة</label>
+                <textarea id="contact-message" rows="4" required
+                  class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all resize-none"
+                  placeholder="اكتب رسالتك هنا..."></textarea>
+              </div>
+              <button type="submit"
+                class="w-full py-4 px-6 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                إرسال الرسالة
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="relative py-20 sm:py-32">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="glass rounded-3xl p-8 sm:p-12 border border-slate-800 text-center">
+          <span
+            class="inline-block px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400 mb-4">💬</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+            شاركنا رأيك
+          </h2>
+          <p class="text-slate-400 mb-8 max-w-lg mx-auto">
+            رأيك يهمنا لتطوير المنصة وتقديم أفضل خدمة لطلاب القرآن الكريم
+          </p>
+
+          <form id="feedback-form" class="max-w-lg mx-auto space-y-4 text-right">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2">الاسم</label>
+                <input type="text" id="feedback-name" required
+                  class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:border-emerald-500 outline-none transition-all"
+                  placeholder="اسمك الكريم" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-2">صفتك</label>
+                <select id="feedback-role"
+                  class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:border-emerald-500 outline-none transition-all">
+                  <option value="student">🎓 طالب</option>
+                  <option value="parent">👨‍👩‍👧‍👦 ولي أمر</option>
+                  <option value="visitor">👤 زائر</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-2">رأيك</label>
+              <textarea id="feedback-msg" rows="4" required
+                class="w-full bg-slate-900/50 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:border-emerald-500 outline-none transition-all resize-none"
+                placeholder="اكتب تجربتك أو اقتراحك هنا..."></textarea>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <button type="submit"
+                class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2">
+                <span>🚀</span>
+                <span>إرسال الرأي</span>
+              </button>
+              <a href="features.html#reviews-display-section"
+                class="px-6 py-4 border border-slate-700 hover:border-emerald-500/50 text-slate-300 hover:text-emerald-400 font-bold rounded-xl transition-all inline-flex items-center justify-center gap-2">
+                <span>⭐</span>
+                <span>الآراء السابقة</span>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative border-t border-slate-800 py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-emerald-500/30 p-1.5">
+              <img src="img/logo2.png" alt="Logo" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">أكاديمية بر الوالدين</p>
+              <p class="text-[10px] text-slate-500">لتحفيظ القرآن الكريم</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-500">
+            <p>© 2025 جميع الحقوق محفوظة</p>
+            <p class="mt-1">تم التطوير بواسطة فريق الأكاديمية التقني</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AI Chat Widget -->
+  <div id="ai-chat-container" class="fixed bottom-6 right-6 z-[9999]">
+    <button onclick="toggleAIChat()"
+      class="w-16 h-16 bg-gradient-to-br from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white rounded-2xl shadow-2xl shadow-emerald-500/30 flex items-center justify-center text-2xl transition-all active:scale-90 animate-glow">
+      🤖
+    </button>
+
+    <div id="ai-chat-window"
+      class="hidden absolute bottom-20 right-0 w-80 sm:w-96 glass border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-slate-800/80 p-4 border-b border-slate-700 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-xs font-bold text-white">مساعد أكاديمية بر الوالدين</span>
+        </div>
+        <button onclick="toggleAIChat()" class="text-slate-400 hover:text-white text-lg">
+          ×
+        </button>
+      </div>
+
+      <div id="ai-messages-list"
+        class="h-80 overflow-y-auto p-4 space-y-4 bg-slate-950/50 custom-scrollbar flex flex-col">
+        <div class="bg-slate-800 text-slate-200 p-3 rounded-2xl rounded-tr-none text-[11px] self-start max-w-[85%]">
+          مرحباً بك! أنا مساعدك الذكي المبرمج بقوانين الأكاديمية. كيف يمكنني
+          مساعدتك اليوم؟
+        </div>
+      </div>
+
+      <form id="ai-form" class="p-3 bg-slate-900/80 border-t border-slate-800 flex gap-2">
+        <input type="text" id="ai-user-input" placeholder="اسألني عن القوانين..."
+          class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500 transition-all"
+          required />
+        <button type="submit" id="ai-send-btn"
+          class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-95">
+          إرسال
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
+
+  <script src="js/core/firebase-init.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/ui-system.js"></script>
+  <script src="js/core/auth-guard.js"></script>
+  <script src="js/services/ai-service.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/services/data-service.js"></script>
+
+  <script>
+    // Toggle About Section
+    function toggleAbout() {
+      const extended = document.getElementById("about-extended");
+      const btn = document.getElementById("toggle-about-btn");
+      const isHidden = extended.classList.contains("hidden");
+
+      if (isHidden) {
+        extended.classList.remove("hidden");
+        btn.innerHTML = `<span>عرض أقل</span><svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>`;
+      } else {
+        extended.classList.add("hidden");
+        btn.innerHTML = `<span>اقرأ المزيد</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>`;
+      }
+    }
+
+    // Contact Form
+    document.getElementById("contact-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+
+      try {
+        btn.innerHTML = "⏳ جاري الإرسال...";
+        btn.disabled = true;
+
+        const name = document.getElementById("contact-name").value.trim();
+        const phone = document.getElementById("contact-phone").value.trim();
+        const message = document
+          .getElementById("contact-message")
+          .value.trim();
+
+        await DataService.sendMessage(name, phone, message);
+
+        if (typeof ui !== "undefined") {
+          ui.toast("تم إرسال رسالتك بنجاح! سنتواصل معك قريباً ✅", "success");
+        } else {
+          alert("تم إرسال رسالتك بنجاح!");
+        }
+
+        e.target.reset();
+      } catch (error) {
+        console.error(error);
+        if (typeof ui !== "undefined") {
+          ui.toast("حدث خطأ أثناء الإرسال", "error");
+        }
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    };
+
+    // Feedback Form
+    document.getElementById("feedback-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+
+      try {
+        btn.innerHTML = "⏳ جاري الإرسال...";
+        btn.disabled = true;
+
+        const name = document.getElementById("feedback-name").value.trim();
+        const role = document.getElementById("feedback-role").value;
+        const msg = document.getElementById("feedback-msg").value.trim();
+
+        await db.collection("feedbacks").add({
+          name,
+          role,
+          message: msg,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          status: "published",
+        });
+
+        if (typeof ui !== "undefined") {
+          ui.toast("شكراً لك! تم استلام رأيك بنجاح 🎉", "success");
+        } else {
+          alert("تم استلام رأيك بنجاح!");
+        }
+
+        e.target.reset();
+      } catch (error) {
+        console.error(error);
+        if (typeof ui !== "undefined") {
+          ui.toast("حدث خطأ أثناء الإرسال", "error");
+        }
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    };
+
+    // Visitor Counter
+    document.addEventListener("DOMContentLoaded", async () => {
+      const lastVisit = localStorage.getItem("darbw_visited_date");
+      const today = new Date().toISOString().split("T")[0];
+
+      if (lastVisit !== today) {
+        try {
+          const statsRef = db.collection("app_settings").doc("site_stats");
+          await statsRef.set(
+            {
+              visitors: firebase.firestore.FieldValue.increment(1),
+              lastUpdated: new Date(),
+            },
+            { merge: true }
+          );
+          localStorage.setItem("darbw_visited_date", today);
+        } catch (e) {
+          console.error("خطأ في عداد الزوار", e);
+        }
+      }
+    });
+
+    // AI Chat
+    function toggleAIChat() {
+      document.getElementById("ai-chat-window").classList.toggle("hidden");
+    }
+
+    document.getElementById("ai-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("ai-user-input");
+      const btn = document.getElementById("ai-send-btn");
+      const msgList = document.getElementById("ai-messages-list");
+      const text = input.value.trim();
+
+      if (!text) return;
+
+      appendMsg("user", text);
+      input.value = "";
+      btn.disabled = true;
+
+      const typing = appendMsg("ai", "جاري التفكير... ⏳");
+      const response = await GroqService.ask(text, "student", "زائر");
+      typing.innerText = response;
+      btn.disabled = false;
+      msgList.scrollTop = msgList.scrollHeight;
+    };
+
+    function appendMsg(role, text) {
+      const list = document.getElementById("ai-messages-list");
+      const div = document.createElement("div");
+      div.className =
+        role === "user"
+          ? "bg-emerald-600 text-white p-3 rounded-2xl rounded-bl-none text-[11px] self-end max-w-[85%] animate-fade-in"
+          : "bg-slate-800 text-slate-200 p-3 rounded-2xl rounded-tr-none text-[11px] self-start max-w-[85%] animate-fade-in";
+      div.innerText = text;
+      list.appendChild(div);
+      list.scrollTop = list.scrollHeight;
+      return div;
+    }
+  </script>
+</body>
+
+</html>
